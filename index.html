@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Islam, the Religion of All Prophets</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts with native Arabic calligraphy (Amiri, Scheherazade New) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#041f18',
+            emeraldMid: '#083327',
+            emeraldLight: '#0f4c3a',
+            nightBlack: '#020f0b',
+            goldAntique: '#d4af37',
+            goldChampagne: '#e5c158',
+            goldDim: '#9a7d24',
+            parchment: '#faf5e6',
+            parchmentDark: '#eadec5'
+          },
+          fontFamily: {
+            quran: ['"Amiri"', '"Scheherazade New"', '"Traditional Arabic"', '"Geeza Pro"', 'serif'],
+            serif: ['"Cinzel Decorative"', '"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-champagne: #e5c158;
+      --emerald-deep: #041f18;
+      --emerald-mid: #083327;
+      --parchment: #faf5e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 55, 0.55) rgba(2, 15, 11, 0.85);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #020f0b;
+      color: #faf5e6;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-x: none;
+    }
+
+    /* ========================================================================
+       TYPOGRAPHIC HIERARCHY: LARGE TRANSLATIONS & CALLIGRAPHIC ARABIC
+    ========================================================================= */
+    .slide-title {
+      font-size: clamp(1.38rem, 3.3vw, 2.85rem);
+      line-height: 1.22;
+      overflow-wrap: break-word;
+      word-break: normal;
+      hyphens: none;
+    }
+
+    .slide-lead {
+      font-size: clamp(1.08rem, 2.15vw, 1.75rem);
+      line-height: 1.48;
+    }
+
+    .slide-body {
+      font-size: clamp(1rem, 1.75vw, 1.45rem);
+      line-height: 1.55;
+    }
+
+    /* Quran-style calligraphic Arabic script */
+    .quran-arabic-main {
+      font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Geeza Pro', serif !important;
+      font-size: clamp(1.12rem, 1.95vw, 1.6rem);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.65 !important;
+      letter-spacing: 0 !important;
+      word-spacing: 0.14em;
+      font-feature-settings: "liga" 1, "calt" 1, "curs" 1, "mark" 1, "mkmk" 1;
+      font-variant-ligatures: normal;
+      text-rendering: optimizeLegibility;
+      padding: 0.35rem 0.65rem;
+      margin: 0.1rem 0;
+      display: block;
+    }
+
+    .quran-arabic-dual {
+      font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Geeza Pro', serif !important;
+      font-size: clamp(1.02rem, 1.55vw, 1.32rem) !important;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.65 !important;
+      letter-spacing: 0 !important;
+      word-spacing: 0.14em;
+      font-feature-settings: "liga" 1, "calt" 1, "curs" 1, "mark" 1, "mkmk" 1;
+      padding: 0.25rem 0.55rem;
+      display: block;
+    }
+
+    .arabic-inline-safe {
+      font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif !important;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.55;
+      letter-spacing: 0 !important;
+      word-spacing: 0.12em;
+      font-feature-settings: "liga" 1, "calt" 1, "curs" 1;
+      padding: 0.15rem 0.45rem;
+      display: inline-block;
+    }
+
+    /* Prominent English translation */
+    .quran-translation-main {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.28rem, 2.55vw, 2.18rem);
+      line-height: 1.46;
+      font-weight: 600;
+      color: #1b2822;
+    }
+
+    .quran-translation-dual {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.38rem, 2.25vw, 1.9rem);
+      line-height: 1.45;
+      font-weight: 600;
+      color: #1b2822;
+    }
+
+    /* ========================================================================
+       INSTAGRAM REELS STYLE ANIMATIONS & INTERACTIVE CHAT THREAD
+    ========================================================================= */
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.07) translate3d(-1%, -0.7%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverseSlow {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { opacity: 0.82; filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.35)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 22px rgba(229, 193, 88, 0.8)); }
+    }
+
+    @keyframes shimmerGold {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes reelPopIn {
+      0% { opacity: 0; transform: translateY(26px) scale(0.9); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.015); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes reelSlideUp {
+      0% { opacity: 0; transform: translateY(34px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes reelBadgeBounce {
+      0% { opacity: 0; transform: scale(0.75); }
+      70% { opacity: 1; transform: scale(1.06); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes chatBubbleLeftIn {
+      0% { opacity: 0; transform: translateX(-34px) translateY(14px) scale(0.94); }
+      70% { opacity: 1; transform: translateX(4px) translateY(-2px) scale(1.01); }
+      100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+    }
+
+    @keyframes chatBubbleRightIn {
+      0% { opacity: 0; transform: translateX(34px) translateY(14px) scale(0.94); }
+      70% { opacity: 1; transform: translateX(-4px) translateY(-2px) scale(1.01); }
+      100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+    }
+
+    @keyframes reelKeywordSwipe {
+      0% { background-size: 0% 100%; }
+      100% { background-size: 100% 100%; }
+    }
+
+    .reel-highlight {
+      background-image: linear-gradient(120deg, rgba(212, 175, 55, 0.32) 0%, rgba(229, 193, 88, 0.44) 100%);
+      background-repeat: no-repeat;
+      background-position: 0 85%;
+      background-size: 0% 100%;
+      padding: 0.05em 0.28em;
+      border-radius: 0.35em;
+      color: #e5c158;
+      font-weight: 800;
+    }
+
+    .slide.active .reel-highlight {
+      animation: reelKeywordSwipe 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: 0.4s;
+    }
+
+    .reel-highlight-dark {
+      background-image: linear-gradient(120deg, rgba(212, 175, 55, 0.45) 0%, rgba(229, 193, 88, 0.58) 100%);
+      background-repeat: no-repeat;
+      background-position: 0 88%;
+      background-size: 0% 100%;
+      padding: 0.05em 0.28em;
+      border-radius: 0.35em;
+      color: #041f18;
+      font-weight: 800;
+    }
+
+    .slide.active .reel-highlight-dark {
+      animation: reelKeywordSwipe 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: 0.4s;
+    }
+
+    /* Maryam & Jibrîl chat bubbles */
+    .chat-bubble-left {
+      position: relative;
+      background: linear-gradient(155deg, #faf5e6 0%, #f2e7cf 100%);
+      color: #1b2822;
+      border: 2px solid #0f4c3a;
+      border-radius: 1.5rem 1.5rem 1.5rem 0.35rem;
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.78), inset 0 0 0 3px rgba(15, 76, 58, 0.16);
+    }
+
+    .chat-bubble-right {
+      position: relative;
+      background: linear-gradient(155deg, #fffaf0 0%, #f7ebd2 100%);
+      color: #1b2822;
+      border: 2px solid #d4af37;
+      border-radius: 1.5rem 1.5rem 0.35rem 1.5rem;
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.78), 0 0 24px rgba(212, 175, 55, 0.22), inset 0 0 0 3px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Progressive reveal states on click/key for Maryam & Jibrîl conversation */
+    .chat-step {
+      display: none;
+    }
+
+    .chat-step.revealed {
+      display: flex;
+    }
+
+    .chat-step.revealed.chat-anim-left {
+      animation: chatBubbleLeftIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .chat-step.revealed.chat-anim-right {
+      animation: chatBubbleRightIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Progressive answer reveal on slide 31 (Al-Mi'râj question) */
+    .miraj-answer-box {
+      display: none;
+    }
+
+    .miraj-answer-box.revealed {
+      display: block;
+      animation: reelPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* SVG pictogram animations */
+    @keyframes waterDropRise {
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-48px) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes waterRipple {
+      0% { r: 8; opacity: 0.9; }
+      100% { r: 42; opacity: 0; }
+    }
+
+    @keyframes stadiumPulse {
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    @keyframes palmSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(3.2deg); }
+    }
+
+    @keyframes dateFall {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      75% { transform: translateY(58px) scale(1); opacity: 1; }
+      100% { transform: translateY(68px) scale(0.7); opacity: 0; }
+    }
+
+    @keyframes streamFlow {
+      0% { stroke-dashoffset: 48; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes clothFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    @keyframes fishSwim {
+      0%, 100% { transform: translateX(-6px) rotate(-4deg); }
+      50% { transform: translateX(8px) rotate(4deg); }
+    }
+
+    @keyframes batFly {
+      0%, 100% { transform: translateY(4px) scale(0.96); }
+      50% { transform: translateY(-14px) scale(1.06); }
+    }
+
+    @keyframes wingFlapL {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-26deg); }
+    }
+
+    @keyframes wingFlapR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(26deg); }
+    }
+
+    @keyframes balanceTilt {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    .anim-drop-1 { animation: waterDropRise 1.9s ease-out infinite; }
+    .anim-drop-2 { animation: waterDropRise 1.9s ease-out 0.6s infinite; }
+    .anim-drop-3 { animation: waterDropRise 1.9s ease-out 1.2s infinite; }
+    .anim-ripple { animation: waterRipple 2.2s ease-out infinite; }
+    .anim-stadium-dot { animation: stadiumPulse 1.8s ease-in-out infinite; }
+    .anim-palm-sway { transform-origin: 100px 155px; animation: palmSway 3.8s ease-in-out infinite; }
+    .anim-date-1 { animation: dateFall 2.4s ease-in infinite; }
+    .anim-date-2 { animation: dateFall 2.4s ease-in 1.1s infinite; }
+    .anim-stream { stroke-dasharray: 12 12; animation: streamFlow 1.4s linear infinite; }
+    .anim-cloth-1 { animation: clothFloat 2.4s ease-in-out infinite; }
+    .anim-cloth-2 { animation: clothFloat 2.4s ease-in-out 0.5s infinite; }
+    .anim-cloth-3 { animation: clothFloat 2.4s ease-in-out 1s infinite; }
+    .anim-fish-1 { animation: fishSwim 2s ease-in-out infinite; }
+    .anim-fish-2 { animation: fishSwim 2.2s ease-in-out 0.6s infinite; }
+    .anim-bat-body { animation: batFly 2.2s ease-in-out infinite; }
+    .anim-wing-l { transform-origin: 95px 75px; animation: wingFlapL 0.45s ease-in-out infinite; }
+    .anim-wing-r { transform-origin: 105px 75px; animation: wingFlapR 0.45s ease-in-out infinite; }
+    .anim-balance { transform-origin: 100px 55px; animation: balanceTilt 3.2s ease-in-out infinite; }
+
+    .animate-ken-burns { animation: kenBurnsSlow 28s ease-in-out infinite; }
+    .animate-spin-slow { animation: spinSlow 110s linear infinite; }
+    .animate-spin-reverse-slow { animation: spinReverseSlow 140s linear infinite; }
+    .animate-pulse-gold { animation: pulseGold 4.2s ease-in-out infinite; }
+
+    .gold-shimmer-text {
+      background: linear-gradient(90deg, #d4af37 0%, #fff4c4 35%, #d4af37 55%, #e5c158 80%, #d4af37 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerGold 6s linear infinite;
+    }
+
+    /* Standalone HD SVG backgrounds layer */
+    .photo-backdrop-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, #083327 0%, #041f18 65%, #020f0b 100%);
+    }
+
+    .scene-backdrop {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      opacity: 0;
+      transition: opacity 0.85s ease;
+    }
+
+    .scene-backdrop.active-bg {
+      opacity: 0.92;
+    }
+
+    .emerald-vignette-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(4, 31, 24, 0.24) 0%, rgba(2, 15, 11, 0.58) 72%, rgba(2, 15, 11, 0.84) 100%),
+        linear-gradient(180deg, rgba(2, 15, 11, 0.54) 0%, rgba(4, 31, 24, 0.16) 50%, rgba(2, 15, 11, 0.66) 100%);
+    }
+
+    /* Smoked glass & illuminated parchment cartouches */
+    .mushaf-cartouche {
+      position: relative;
+      background: linear-gradient(155deg, rgba(4, 31, 24, 0.9), rgba(2, 15, 11, 0.95));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow:
+        0 24px 55px -12px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 4px rgba(2, 15, 11, 0.55),
+        inset 0 0 0 5px rgba(212, 175, 55, 0.28);
+      border-radius: 1.5rem;
+    }
+
+    .mushaf-parchment {
+      position: relative;
+      background: linear-gradient(160deg, #faf5e6 0%, #f1e6cf 100%);
+      color: #1b2822;
+      border: 2px solid #d4af37;
+      box-shadow:
+        0 22px 50px -12px rgba(0, 0, 0, 0.82),
+        inset 0 0 0 4px rgba(250, 245, 230, 0.85),
+        inset 0 0 0 6px rgba(212, 175, 55, 0.45);
+      border-radius: 1.5rem;
+    }
+
+    /* ========================================================================
+       STRICT DISPLAY RULES FOR THE 32 SLIDES & MOBILE ADAPTATION
+    ========================================================================= */
+    .slide {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      z-index: 10;
+      padding-top: calc(68px + env(safe-area-inset-top));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .slide > * {
+      margin-top: auto;
+      margin-bottom: auto;
+      max-width: 100%;
+    }
+
+    @media (min-width: 769px) {
+      .slide {
+        padding-top: calc(5.1rem + env(safe-area-inset-top));
+        padding-bottom: calc(5.4rem + env(safe-area-inset-bottom));
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+        justify-content: center;
+      }
+    }
+
+    .slide.active {
+      display: flex !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .slide.slide-top-scroll {
+      justify-content: flex-start;
+      padding-top: calc(68px + env(safe-area-inset-top));
+    }
+
+    .slide.slide-top-scroll > * {
+      margin-top: 0;
+      margin-bottom: auto;
+    }
+
+    @media (min-width: 769px) and (min-height: 820px) {
+      .slide.slide-top-scroll {
+        justify-content: center;
+      }
+      .slide.slide-top-scroll > * {
+        margin-top: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mushaf-cartouche,
+      .mushaf-parchment {
+        border-radius: 1.15rem;
+      }
+
+      .chat-bubble-left,
+      .chat-bubble-right {
+        border-radius: 1.15rem;
+      }
+
+      #topHeaderBar {
+        top: calc(12px + env(safe-area-inset-top)) !important;
+        left: max(12px, env(safe-area-inset-left)) !important;
+        right: max(12px, env(safe-area-inset-right)) !important;
+      }
+
+      #bottomNavBar {
+        left: max(12px, env(safe-area-inset-left)) !important;
+        right: max(12px, env(safe-area-inset-right)) !important;
+        bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+        justify-content: space-between !important;
+        padding: 0.45rem 0.55rem !important;
+        gap: 0.5rem !important;
+      }
+
+      #bottomNavBar button {
+        flex: 1 1 0%;
+        min-height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+
+      #chapterDrawer {
+        width: 86vw !important;
+        max-width: 340px !important;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      #prophetsGrid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .slide-title {
+        font-size: clamp(1.28rem, 5.6vw, 1.7rem);
+        line-height: 1.24;
+      }
+
+      .slide-lead {
+        font-size: clamp(1.02rem, 4.3vw, 1.22rem);
+        line-height: 1.46;
+      }
+
+      .slide-body {
+        font-size: clamp(0.95rem, 3.9vw, 1.12rem);
+        line-height: 1.5;
+      }
+
+      .quran-translation-main {
+        font-size: clamp(1.18rem, 4.9vw, 1.48rem);
+        line-height: 1.44;
+      }
+
+      .quran-translation-dual {
+        font-size: clamp(1.08rem, 4.5vw, 1.35rem);
+        line-height: 1.42;
+      }
+
+      .quran-arabic-main,
+      .quran-arabic-dual {
+        font-size: clamp(1.02rem, 4.4vw, 1.24rem) !important;
+        line-height: 2.65 !important;
+        padding-left: 0.35rem;
+        padding-right: 0.35rem;
+      }
+    }
+
+    .slide.active .stagger-1 { animation: reelBadgeBounce 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.04s; }
+    .slide.active .stagger-2 { animation: reelPopIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.14s; }
+    .slide.active .stagger-3 { animation: reelSlideUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.24s; }
+    .slide.active .stagger-4 { animation: reelPopIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.36s; }
+    .slide.active .stagger-5 { animation: reelSlideUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.48s; }
+
+    .progress-glow {
+      box-shadow: 0 0 16px rgba(229, 193, 88, 0.95);
+    }
+
+    .codex-zoom-active {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-goldAntique selection:text-nightBlack">
+
+  <!-- ========================================================================
+       5 STANDALONE HD SVG BACKGROUNDS
+  ========================================================================= -->
+  <div id="photoBackdropLayer" class="photo-backdrop-layer">
+
+    <!-- 1. AL-AQSA MOSQUE & DOME OF THE ROCK AT STARRY DUSK (scene-aqsa) -->
+    <svg id="scene-aqsa" class="scene-backdrop active-bg animate-ken-burns" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="aqsaSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#020f0b"/>
+          <stop offset="48%" stop-color="#083327"/>
+          <stop offset="85%" stop-color="#0f4c3a"/>
+          <stop offset="100%" stop-color="#041f18"/>
+        </linearGradient>
+        <radialGradient id="aqsaMoonGlow" cx="76%" cy="22%" r="36%">
+          <stop offset="0%" stop-color="#e5c158" stop-opacity="0.48"/>
+          <stop offset="45%" stop-color="#d4af37" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#041f18" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="goldenDomeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fff4c4"/>
+          <stop offset="35%" stop-color="#e5c158"/>
+          <stop offset="75%" stop-color="#b58d1d"/>
+          <stop offset="100%" stop-color="#6e530c"/>
+        </linearGradient>
+        <linearGradient id="silverDomeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d8e6e2"/>
+          <stop offset="50%" stop-color="#7c9c93"/>
+          <stop offset="100%" stop-color="#2e4740"/>
+        </linearGradient>
+        <linearGradient id="stoneWallGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#184e3f"/>
+          <stop offset="100%" stop-color="#07221b"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="1600" height="900" fill="url(#aqsaSky)"/>
+      <rect width="1600" height="900" fill="url(#aqsaMoonGlow)"/>
+
+      <g fill="#e5c158" opacity="0.8">
+        <circle cx="210" cy="140" r="2.2"/><circle cx="340" cy="95" r="1.6"/><circle cx="490" cy="180" r="2.5"/>
+        <circle cx="640" cy="110" r="1.5"/><circle cx="880" cy="135" r="2"/><circle cx="1040" cy="85" r="1.8"/>
+        <circle cx="1360" cy="150" r="2.4"/><circle cx="1450" cy="240" r="1.7"/><circle cx="150" cy="280" r="1.8"/>
+      </g>
+      <path d="M1230 140 A44 44 0 1 0 1272 198 A35 35 0 1 1 1230 140 Z" fill="#e5c158" opacity="0.9"/>
+
+      <path d="M0 640 Q320 560 680 615 T1600 595 L1600 900 L0 900 Z" fill="#05241c" opacity="0.85"/>
+      <rect x="110" y="650" width="1380" height="250" fill="#041913"/>
+      <line x1="110" y1="650" x2="1490" y2="650" stroke="#d4af37" stroke-width="2" stroke-opacity="0.5"/>
+
+      <g fill="url(#stoneWallGrad)" stroke="#d4af37" stroke-width="1.2" stroke-opacity="0.55">
+        <rect x="245" y="385" width="26" height="265"/>
+        <rect x="239" y="450" width="38" height="8" fill="#d4af37"/>
+        <rect x="241" y="380" width="34" height="8" fill="#d4af37"/>
+        <path d="M245 380 Q258 345 271 380 Z" fill="url(#goldenDomeGrad)"/>
+        <line x1="258" y1="335" x2="258" y2="352" stroke="#e5c158" stroke-width="2"/>
+
+        <rect x="1310" y="405" width="24" height="245"/>
+        <rect x="1305" y="470" width="34" height="7" fill="#d4af37"/>
+        <path d="M1310 405 Q1322 372 1334 405 Z" fill="url(#goldenDomeGrad)"/>
+        <line x1="1322" y1="362" x2="1322" y2="378" stroke="#e5c158" stroke-width="2"/>
+      </g>
+
+      <g transform="translate(295, 470)">
+        <path d="M85 80 C85 15, 195 15, 195 80 Z" fill="url(#silverDomeGrad)" stroke="#d4af37" stroke-width="1.4"/>
+        <line x1="140" y1="14" x2="140" y2="32" stroke="#e5c158" stroke-width="2"/>
+        <rect x="20" y="80" width="240" height="100" fill="url(#stoneWallGrad)" stroke="#d4af37" stroke-width="1.2" stroke-opacity="0.5"/>
+        <g fill="#020f0b" stroke="#d4af37" stroke-width="1.2">
+          <path d="M42 180 L42 125 Q57 105 72 125 L72 180 Z"/>
+          <path d="M88 180 L88 125 Q103 105 118 125 L118 180 Z"/>
+          <path d="M134 180 L134 120 Q150 98 166 120 L166 180 Z"/>
+          <path d="M182 180 L182 125 Q197 105 212 125 L212 180 Z"/>
+          <path d="M226 180 L226 125 Q241 105 256 125 L256 180 Z"/>
+        </g>
+      </g>
+
+      <g transform="translate(650, 275)">
+        <line x1="250" y1="10" x2="250" y2="52" stroke="#fff4c4" stroke-width="3"/>
+        <path d="M244 16 A11 11 0 1 0 258 24 A8 8 0 1 1 244 16 Z" fill="#fff4c4"/>
+        <path d="M135 185 C120 75, 200 42, 250 42 C300 42, 380 75, 365 185 Z" fill="url(#goldenDomeGrad)" stroke="#fff4c4" stroke-width="1.5"/>
+        <rect x="135" y="185" width="230" height="58" fill="#0d3d30" stroke="#d4af37" stroke-width="1.8"/>
+        <rect x="55" y="243" width="390" height="132" fill="url(#stoneWallGrad)" stroke="#d4af37" stroke-width="2"/>
+        <g fill="#041f18" stroke="#d4af37" stroke-width="1.5">
+          <path d="M80 375 L80 295 Q102 272 124 295 L124 375 Z"/>
+          <path d="M144 375 L144 295 Q166 272 188 295 L188 375 Z"/>
+          <path d="M218 375 L218 288 Q250 262 282 288 L282 375 Z"/>
+          <path d="M312 375 L312 295 Q334 272 356 295 L356 375 Z"/>
+          <path d="M376 375 L376 295 Q398 272 420 295 L420 375 Z"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- 2. ILLUMINATED NOBLE QURAN MANUSCRIPT OPEN ON RAHLE LECTERN (scene-quran) -->
+    <svg id="scene-quran" class="scene-backdrop animate-ken-burns" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="quranHalo" cx="50%" cy="46%" r="52%">
+          <stop offset="0%" stop-color="#e5c158" stop-opacity="0.38"/>
+          <stop offset="45%" stop-color="#0f4c3a" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#020f0b" stop-opacity="1"/>
+        </radialGradient>
+        <linearGradient id="pageParchmentL" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#e5d4b3"/>
+          <stop offset="85%" stop-color="#faf5e6"/>
+          <stop offset="100%" stop-color="#cbb386"/>
+        </linearGradient>
+        <linearGradient id="pageParchmentR" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#cbb386"/>
+          <stop offset="15%" stop-color="#faf5e6"/>
+          <stop offset="100%" stop-color="#e5d4b3"/>
+        </linearGradient>
+        <linearGradient id="woodRahle" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6b4423"/>
+          <stop offset="50%" stop-color="#422711"/>
+          <stop offset="100%" stop-color="#241306"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="1600" height="900" fill="#020f0b"/>
+      <rect width="1600" height="900" fill="url(#quranHalo)"/>
+
+      <g transform="translate(800, 410)" stroke="#d4af37" fill="none" opacity="0.28">
+        <circle r="340" stroke-width="1.5"/>
+        <circle r="290" stroke-width="1" stroke-dasharray="8 6"/>
+        <rect x="-210" y="-210" width="420" height="420" stroke-width="1.5"/>
+        <rect x="-210" y="-210" width="420" height="420" transform="rotate(45)" stroke-width="1.5"/>
+      </g>
+
+      <g transform="translate(800, 560)">
+        <path d="M-360 -80 L-80 180 L-135 215 L-415 -45 Z" fill="url(#woodRahle)" stroke="#d4af37" stroke-width="2"/>
+        <path d="M360 -80 L80 180 L135 215 L415 -45 Z" fill="url(#woodRahle)" stroke="#d4af37" stroke-width="2"/>
+        <path d="M-210 180 L210 180 L180 215 L-180 215 Z" fill="#2e1909" stroke="#d4af37" stroke-width="1.5"/>
+      </g>
+
+      <path d="M405 265 Q600 295 800 325 Q1000 295 1195 265 L1215 565 Q1000 595 800 625 Q600 595 385 565 Z" fill="#083327" stroke="#d4af37" stroke-width="3"/>
+      <path d="M425 250 Q610 278 800 315 L800 605 Q610 568 412 542 Z" fill="url(#pageParchmentL)" stroke="#b58d1d" stroke-width="1.5"/>
+      <path d="M452 280 Q615 305 775 335 L775 572 Q615 542 442 518 Z" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+      <g stroke="#041f18" stroke-width="3.2" stroke-linecap="round" opacity="0.72">
+        <path d="M495 335 Q610 352 735 372" fill="none"/>
+        <path d="M490 368 Q610 385 735 405" fill="none"/>
+        <path d="M486 401 Q610 418 735 438" fill="none"/>
+        <path d="M482 434 Q610 451 735 471" fill="none"/>
+        <path d="M478 467 Q610 484 735 504" fill="none"/>
+      </g>
+
+      <path d="M1175 250 Q990 278 800 315 L800 605 Q990 568 1188 542 Z" fill="url(#pageParchmentR)" stroke="#b58d1d" stroke-width="1.5"/>
+      <path d="M1148 280 Q985 305 825 335 L825 572 Q985 542 1158 518 Z" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+      <path d="M855 342 Q985 322 1118 302 L1115 338 Q985 358 855 376 Z" fill="#0f4c3a" stroke="#d4af37" stroke-width="1.8"/>
+      <g stroke="#041f18" stroke-width="3.2" stroke-linecap="round" opacity="0.72">
+        <path d="M855 405 Q985 385 1112 368" fill="none"/>
+        <path d="M855 438 Q985 418 1116 401" fill="none"/>
+        <path d="M855 471 Q985 451 1120 434" fill="none"/>
+        <path d="M855 504 Q985 484 1124 467" fill="none"/>
+      </g>
+      <path d="M800 315 L792 670 L802 652 L812 672 L804 315 Z" fill="#d4af37"/>
+    </svg>
+
+    <!-- 3. BETHLEHEM OASIS WITH DATE PALMS AND SHIMMERING STREAM (scene-palm) -->
+    <svg id="scene-palm" class="scene-backdrop animate-ken-burns" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="oasisSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#020f0b"/>
+          <stop offset="45%" stop-color="#083327"/>
+          <stop offset="80%" stop-color="#145240"/>
+          <stop offset="100%" stop-color="#041f18"/>
+        </linearGradient>
+        <radialGradient id="oasisLight" cx="50%" cy="34%" r="42%">
+          <stop offset="0%" stop-color="#e5c158" stop-opacity="0.42"/>
+          <stop offset="55%" stop-color="#d4af37" stop-opacity="0.1"/>
+          <stop offset="100%" stop-color="#041f18" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="streamWater" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0c4c3c"/>
+          <stop offset="45%" stop-color="#68b8a0"/>
+          <stop offset="55%" stop-color="#e5c158"/>
+          <stop offset="100%" stop-color="#0c4c3c"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="1600" height="900" fill="url(#oasisSky)"/>
+      <rect width="1600" height="900" fill="url(#oasisLight)"/>
+
+      <g fill="#e5c158" opacity="0.72">
+        <circle cx="280" cy="140" r="2"/><circle cx="520" cy="90" r="1.6"/><circle cx="790" cy="120" r="2.5"/>
+        <circle cx="1090" cy="105" r="1.8"/><circle cx="1340" cy="165" r="2.2"/><circle cx="190" cy="240" r="1.5"/>
+      </g>
+
+      <path d="M0 570 Q420 480 860 555 T1600 520 L1600 900 L0 900 Z" fill="#062920"/>
+      <path d="M0 640 Q520 580 1050 635 T1600 610 L1600 900 L0 900 Z" fill="#041f18"/>
+
+      <path d="M770 630 Q680 685 780 740 T690 900 L940 900 Q1010 810 890 740 T840 630 Z" fill="url(#streamWater)" opacity="0.75"/>
+      <path d="M795 650 Q740 695 815 745 T770 885" fill="none" stroke="#fff4c4" stroke-width="2.5" opacity="0.65"/>
+
+      <g transform="translate(360, 170)">
+        <path d="M120 540 Q145 330 185 130 L205 134 Q170 335 152 540 Z" fill="#3a2412" stroke="#d4af37" stroke-width="1" stroke-opacity="0.4"/>
+        <g fill="#d4af37">
+          <ellipse cx="176" cy="162" rx="14" ry="26" transform="rotate(15 176 162)"/>
+          <ellipse cx="212" cy="164" rx="14" ry="26" transform="rotate(-15 212 164)"/>
+          <circle cx="172" cy="176" r="4" fill="#e5c158"/><circle cx="180" cy="182" r="4" fill="#e5c158"/>
+          <circle cx="214" cy="178" r="4" fill="#e5c158"/><circle cx="206" cy="184" r="4" fill="#e5c158"/>
+        </g>
+        <g fill="#0c4c3b" stroke="#248269" stroke-width="1.2">
+          <path d="M195 132 Q80 45 -30 145 Q85 95 195 132 Z"/>
+          <path d="M195 132 Q65 110 -20 235 Q90 155 195 132 Z"/>
+          <path d="M195 132 Q120 15 35 45 Q135 55 195 132 Z"/>
+          <path d="M195 132 Q270 15 365 55 Q265 60 195 132 Z"/>
+          <path d="M195 132 Q315 55 420 155 Q305 100 195 132 Z"/>
+          <path d="M195 132 Q325 120 400 245 Q295 160 195 132 Z"/>
+          <path d="M195 132 Q195 10 195 -25 Q215 55 195 132 Z"/>
+        </g>
+      </g>
+
+      <g transform="translate(1070, 230) scale(0.82)">
+        <path d="M160 520 Q135 320 110 130 L128 128 Q155 320 185 520 Z" fill="#3a2412"/>
+        <g fill="#0a4031" stroke="#248269" stroke-width="1">
+          <path d="M118 130 Q10 55 -80 150 Q25 98 118 130 Z"/>
+          <path d="M118 130 Q20 120 -55 230 Q35 155 118 130 Z"/>
+          <path d="M118 130 Q215 35 315 95 Q215 80 118 130 Z"/>
+          <path d="M118 130 Q235 105 325 215 Q215 150 118 130 Z"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- 4. MIHRÂB ARCH ADORNED WITH ZELLIGE & HANGING ORIENTAL LANTERN (scene-mihrab) -->
+    <svg id="scene-mihrab" class="scene-backdrop animate-ken-burns" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="lanternGlow" cx="50%" cy="32%" r="48%">
+          <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.6"/>
+          <stop offset="35%" stop-color="#d4af37" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#020f0b" stop-opacity="0.95"/>
+        </radialGradient>
+        <pattern id="zelligePattern" width="80" height="80" patternUnits="userSpaceOnUse">
+          <rect width="80" height="80" fill="#041f18"/>
+          <g fill="none" stroke="#d4af37" stroke-width="1" stroke-opacity="0.35">
+            <rect x="16" y="16" width="48" height="48"/>
+            <rect x="16" y="16" width="48" height="48" transform="rotate(45 40 40)"/>
+            <circle cx="40" cy="40" r="14"/>
+          </g>
+        </pattern>
+      </defs>
+
+      <rect width="1600" height="900" fill="url(#zelligePattern)"/>
+      <rect width="1600" height="900" fill="url(#lanternGlow)"/>
+
+      <g transform="translate(800, 450)">
+        <path d="M-470 450 L-470 -80 Q-470 -330 0 -410 Q470 -330 470 -80 L470 450" fill="#020f0b" fill-opacity="0.72" stroke="#d4af37" stroke-width="5"/>
+        <path d="M-445 450 L-445 -70 Q-445 -305 0 -382 Q445 -305 445 -70 L445 450" fill="none" stroke="#e5c158" stroke-width="1.8" stroke-dasharray="10 6"/>
+        <rect x="-485" y="-60" width="32" height="510" fill="#0f4c3a" stroke="#d4af37" stroke-width="2"/>
+        <rect x="453" y="-60" width="32" height="510" fill="#0f4c3a" stroke="#d4af37" stroke-width="2"/>
+      </g>
+
+      <g transform="translate(800, 40)">
+        <line x1="0" y1="0" x2="0" y2="155" stroke="#d4af37" stroke-width="3"/>
+        <path d="M-26 175 Q0 145 26 175 Z" fill="#d4af37"/>
+        <path d="M-34 175 L34 175 L24 255 L-24 255 Z" fill="#fff4c4" stroke="#d4af37" stroke-width="2.5"/>
+        <path d="M-24 255 L24 255 L0 288 Z" fill="#d4af37"/>
+      </g>
+    </svg>
+
+    <!-- 5. CELESTIAL VAULT WITH INTERLACED RUB EL HIZB OCTOGRAMS (scene-cosmos) -->
+    <svg id="scene-cosmos" class="scene-backdrop animate-ken-burns" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="cosmosBg" cx="50%" cy="50%" r="65%">
+          <stop offset="0%" stop-color="#0f4c3a"/>
+          <stop offset="55%" stop-color="#041f18"/>
+          <stop offset="100%" stop-color="#020f0b"/>
+        </radialGradient>
+      </defs>
+
+      <rect width="1600" height="900" fill="url(#cosmosBg)"/>
+
+      <g transform="translate(800, 450)" stroke="#d4af37" fill="none">
+        <circle r="410" stroke-width="1" stroke-opacity="0.3"/>
+        <circle r="330" stroke-width="1.5" stroke-opacity="0.4"/>
+        <circle r="250" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="6 6"/>
+        <rect x="-235" y="-235" width="470" height="470" stroke-width="1.5" stroke-opacity="0.35"/>
+        <rect x="-235" y="-235" width="470" height="470" transform="rotate(45)" stroke-width="1.5" stroke-opacity="0.35"/>
+        <rect x="-175" y="-175" width="350" height="350" transform="rotate(22.5)" stroke-width="1.2" stroke-opacity="0.3"/>
+        <rect x="-175" y="-175" width="350" height="350" transform="rotate(67.5)" stroke-width="1.2" stroke-opacity="0.3"/>
+      </g>
+
+      <g fill="#e5c158" opacity="0.78">
+        <circle cx="180" cy="160" r="2.2"/><circle cx="310" cy="420" r="1.8"/><circle cx="240" cy="720" r="2.5"/>
+        <circle cx="490" cy="140" r="1.6"/><circle cx="1120" cy="150" r="2.3"/><circle cx="1380" cy="280" r="1.9"/>
+        <circle cx="1310" cy="690" r="2.4"/><circle cx="1060" cy="770" r="1.7"/><circle cx="530" cy="760" r="2"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Emerald contrast veil -->
+  <div class="emerald-vignette-overlay"></div>
+
+  <!-- Floating golden particles -->
+  <canvas id="goldParticlesCanvas" class="fixed inset-0 w-full h-full pointer-events-none" style="z-index: 2;"></canvas>
+
+  <!-- Rub el Hizb geometric ornaments -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden" style="z-index: 2;">
+    <svg class="absolute -top-36 -right-36 w-[480px] h-[480px] text-goldAntique/20 animate-spin-slow" viewBox="0 0 200 200" fill="none">
+      <rect x="35" y="35" width="130" height="130" stroke="currentColor" stroke-width="1" />
+      <rect x="35" y="35" width="130" height="130" transform="rotate(45 100 100)" stroke="currentColor" stroke-width="1" />
+      <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="0.6" stroke-dasharray="4 4" />
+    </svg>
+    <svg class="absolute -bottom-44 -left-44 w-[520px] h-[520px] text-goldAntique/20 animate-spin-reverse-slow" viewBox="0 0 200 200" fill="none">
+      <rect x="30" y="30" width="140" height="140" stroke="currentColor" stroke-width="1" />
+      <rect x="30" y="30" width="140" height="140" transform="rotate(45 100 100)" stroke="currentColor" stroke-width="1" />
+      <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="0.6" />
+    </svg>
+  </div>
+
+  <!-- Clickable top progress bar -->
+  <div id="progressTrack" onclick="handleProgressClick(event)" title="Click to jump to a slide" class="fixed top-0 left-0 right-0 h-2 bg-emeraldDeep/95 cursor-pointer" style="z-index: 9999; pointer-events: auto;">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-goldDim via-goldAntique to-goldChampagne progress-glow transition-all duration-300 ease-out pointer-events-none" style="width: 3.125%;"></div>
+  </div>
+
+  <!-- Floating header with Contents -->
+  <header id="topHeaderBar" class="fixed top-4 left-4 right-4 sm:left-8 sm:right-8 flex items-center justify-between gap-2 pointer-events-none" style="z-index: 9999;">
+    <div class="flex items-center gap-2 sm:gap-3" style="pointer-events: auto;">
+      <button type="button" id="menuToggleBtn" onclick="toggleDrawer()" aria-label="Open contents" class="flex items-center gap-2 px-3.5 sm:px-4 py-2.5 min-h-[42px] rounded-full bg-emeraldDeep/95 hover:bg-emeraldMid border border-goldAntique/70 text-goldChampagne backdrop-blur-md transition shadow-2xl cursor-pointer" style="pointer-events: auto;">
+        <svg class="w-5 h-5 text-goldAntique pointer-events-none" viewBox="0 0 32 32" fill="none">
+          <rect x="6" y="6" width="20" height="20" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="6" y="6" width="20" height="20" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        </svg>
+        <span class="text-xs sm:text-sm font-bold tracking-wide pointer-events-none">Contents</span>
+      </button>
+
+      <span id="slideCategoryBadge" class="hidden xl:inline-block px-4 py-1.5 rounded-full bg-nightBlack/90 border border-goldAntique/45 text-xs uppercase tracking-[0.2em] text-goldChampagne backdrop-blur-md">
+        Opening
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2" style="pointer-events: auto;">
+      <div class="px-3.5 sm:px-4 py-1.5 rounded-full bg-nightBlack/90 border border-goldAntique/55 text-sm sm:text-base font-serif tracking-wider text-goldChampagne backdrop-blur-md">
+        <span id="currentSlideNum" class="font-bold text-goldAntique">1</span>
+        <span class="mx-1 text-goldAntique/60">/</span>
+        <span id="totalSlideNum">32</span>
+      </div>
+      <button type="button" id="fullscreenBtn" onclick="toggleFullScreen()" title="Fullscreen Mode" class="p-2.5 min-w-[42px] min-h-[42px] flex items-center justify-center rounded-full bg-emeraldDeep/95 hover:bg-emeraldMid border border-goldAntique/70 text-goldChampagne backdrop-blur-md transition shadow-2xl cursor-pointer" style="pointer-events: auto;">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar menu of the 32 slides -->
+  <aside id="chapterDrawer" class="fixed inset-y-0 left-0 w-80 sm:w-96 max-w-[90vw] bg-nightBlack/95 border-r border-goldAntique/55 backdrop-blur-xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl" style="z-index: 100001; pointer-events: auto;">
+    <div class="p-5 border-b border-goldAntique/30 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-6 h-6 text-goldAntique" viewBox="0 0 32 32" fill="none">
+          <rect x="6" y="6" width="20" height="20" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="6" y="6" width="20" height="20" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <h2 class="font-serif text-lg sm:text-xl font-bold text-goldChampagne tracking-wide">Contents (32 slides)</h2>
+      </div>
+      <button type="button" onclick="toggleDrawer(false)" class="p-2 rounded-full hover:bg-emeraldMid/70 text-goldChampagne transition cursor-pointer">
+        <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <nav id="chapterList" class="flex-1 overflow-y-auto p-3 space-y-1.5"></nav>
+    <div class="p-3.5 border-t border-goldAntique/25 text-xs text-parchment/75 text-center">
+      Navigation: Keyboard (← → Space), buttons, or swipe
+    </div>
+  </aside>
+  <div id="drawerBackdrop" onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/70 backdrop-blur-xs hidden" style="z-index: 100000; pointer-events: auto;"></div>
+
+  <!-- ========================================================================
+       ALL 32 SLIDES (data-slide="0" TO data-slide="31")
+  ========================================================================= -->
+  <main id="slidesContainer" class="relative w-screen h-screen" style="z-index: 10;">
+
+    <!-- SLIDE 0 (1/32): Title slide -->
+    <section class="slide active" data-slide="0" data-title="01. Islam, the Religion of All Prophets" data-category="Opening" data-bg="scene-aqsa">
+      <div class="max-w-5xl w-full text-center flex flex-col items-center">
+        <div class="stagger-1 mb-5">
+          <div class="w-24 h-24 rounded-full bg-emeraldDeep/85 border-2 border-goldAntique/75 flex items-center justify-center shadow-2xl animate-pulse-gold">
+            <svg class="w-14 h-14 text-goldAntique" viewBox="0 0 64 64" fill="none">
+              <rect x="13" y="13" width="38" height="38" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="13" y="13" width="38" height="38" transform="rotate(45 32 32)" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="32" cy="32" r="10" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="32" cy="32" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="stagger-2 text-sm sm:text-base uppercase tracking-[0.26em] text-goldChampagne font-bold mb-3 drop-shadow">
+          As we approach the end of the year
+        </p>
+
+        <h1 class="stagger-3 font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.12] gold-shimmer-text mb-6 drop-shadow-2xl">
+          Islam, the Religion of All Prophets
+        </h1>
+
+        <p class="stagger-4 slide-lead text-parchment max-w-3xl leading-relaxed drop-shadow-lg">
+          As we approach the end of the year, it is fitting to speak about <span class="reel-highlight">‘Îsâ (‘alayhi s-salâm)</span> and his noble mother <span class="reel-highlight">Maryam</span>, but before doing so, let us begin with a brief introduction.
+        </p>
+
+        <div class="stagger-5 mt-8">
+          <button type="button" onclick="changeSlide(1)" class="inline-flex items-center gap-3 px-9 py-4 rounded-full bg-gradient-to-r from-goldDim via-goldAntique to-goldChampagne text-nightBlack font-bold text-lg sm:text-xl tracking-wide shadow-2xl hover:scale-105 transition-transform cursor-pointer">
+            <span>Start the presentation</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 1 (2/32): What human reason allows us to deduce -->
+    <section class="slide" data-slide="1" data-title="02. What human reason allows us to deduce" data-category="Foundations" data-bg="scene-cosmos">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Foundations of Belief</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-6">
+          What human reason allows us to deduce
+        </h2>
+
+        <div class="stagger-3 mushaf-cartouche p-7 sm:p-10 max-w-4xl mx-auto">
+          <p class="slide-lead text-parchment">
+            Allah created humankind, commanded them to worship Him, and endowed them with <span class="reel-highlight">reason</span> to distinguish truth from falsehood: this world requires a Creator:
+          </p>
+          <div class="mt-7 pt-6 border-t border-goldAntique/35 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="stagger-3 p-4 rounded-2xl bg-emeraldMid/90 border border-goldAntique/55 font-display text-lg sm:text-xl font-bold text-goldChampagne">
+              One and Perfect
+            </div>
+            <div class="stagger-4 p-4 rounded-2xl bg-emeraldMid/90 border border-goldAntique/55 font-display text-lg sm:text-xl font-bold text-goldChampagne">
+              Without Beginning
+            </div>
+            <div class="stagger-5 p-4 rounded-2xl bg-emeraldMid/90 border border-goldAntique/55 font-display text-lg sm:text-xl font-bold text-goldChampagne">
+              In No Need of Anything He Created
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 (3/32): The limit of reason & the necessity of Prophets -->
+    <section class="slide" data-slide="2" data-title="03. The limit of reason & the Prophets" data-category="Foundations" data-bg="scene-mihrab">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Divine Revelation</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-5">
+          The limit of reason & the necessity of Prophets
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-6 sm:p-8 max-w-4xl mx-auto mb-5">
+          <p class="slide-lead font-bold text-emeraldDeep">
+            How can human beings know what God has <span class="reel-highlight-dark">forbidden</span> and what He has <span class="reel-highlight-dark">commanded</span>? Reason alone cannot discover such matters.
+          </p>
+          <div class="w-24 h-0.5 bg-goldAntique mx-auto my-4"></div>
+          <p class="slide-body text-emeraldMid font-semibold">
+            Allah therefore chose men from among humankind to be <span class="reel-highlight-dark">bearers of glad tidings and warners</span>, endowed with noble qualities (non-exhaustive list):
+          </p>
+        </div>
+
+        <div class="stagger-4 flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
+          <div class="px-4 py-3 rounded-xl bg-emeraldDeep/90 border border-goldAntique/60 font-display text-base sm:text-lg font-bold text-goldChampagne">✦ Supreme intelligence</div>
+          <div class="px-4 py-3 rounded-xl bg-emeraldDeep/90 border border-goldAntique/60 font-display text-base sm:text-lg font-bold text-goldChampagne">✦ Beauty</div>
+          <div class="px-4 py-3 rounded-xl bg-emeraldDeep/90 border border-goldAntique/60 font-display text-base sm:text-lg font-bold text-goldChampagne">✦ Truthfulness</div>
+          <div class="px-4 py-3 rounded-xl bg-emeraldDeep/90 border border-goldAntique/60 font-display text-base sm:text-lg font-bold text-goldChampagne">✦ Eloquence</div>
+          <div class="px-4 py-3 rounded-xl bg-emeraldMid/90 border border-goldAntique/50 font-display text-base sm:text-lg italic text-parchment">and many other noble qualities…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 (4/32): What is a prophetic miracle? -->
+    <section class="slide" data-slide="3" data-title="04. What is a prophetic miracle?" data-category="Proofs" data-bg="scene-cosmos">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">The Sign of Prophethood</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-6">
+          What is a prophetic miracle?
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-7 sm:p-11 max-w-4xl mx-auto">
+          <p class="slide-lead font-bold text-emeraldDeep">
+            “It is an <span class="reel-highlight-dark">extraordinary event</span> that appears at the hands of one who claims prophethood and confirms his claim, and which no one is able to reproduce.”
+          </p>
+          <div class="w-24 h-0.5 bg-goldAntique mx-auto my-5"></div>
+          <p class="slide-body text-emeraldMid font-semibold">
+            In this way, people know that only the Creator of the universe can bring such a thing into existence: the miracle is the <span class="reel-highlight-dark">sign by which one knows a man is a prophet</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 (5/32): The miracle of water gushing from the fingers of Muhammad ﷺ -->
+    <section class="slide" data-slide="4" data-title="05. The miracle of water gushing from his fingers" data-category="Proofs" data-bg="scene-aqsa">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Among the thousands of miracles of Prophet Muhammad ﷺ</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-5">
+          The miracle of water gushing from his fingers
+        </h2>
+
+        <div class="stagger-3 mushaf-cartouche p-6 sm:p-9 max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-6">
+          <div class="w-44 h-44 shrink-0 rounded-2xl bg-emeraldDeep/90 border border-goldAntique/55 flex items-center justify-center p-2">
+            <svg viewBox="0 0 180 180" class="w-full h-full">
+              <circle cx="90" cy="112" r="10" fill="none" stroke="#6ee7b7" stroke-width="2" class="anim-ripple"/>
+              <circle cx="90" cy="112" r="10" fill="none" stroke="#e5c158" stroke-width="1.5" class="anim-ripple" style="animation-delay: 1.1s;"/>
+              <path d="M72 95 C72 86, 78 80, 78 80 C78 80, 84 86, 84 95 A6 6 0 1 1 72 95 Z" fill="#6ee7b7" class="anim-drop-1"/>
+              <path d="M86 90 C86 80, 92 73, 92 73 C92 73, 98 80, 98 90 A6 6 0 1 1 86 90 Z" fill="#a7f3d0" class="anim-drop-2"/>
+              <path d="M100 96 C100 87, 106 81, 106 81 C106 81, 112 87, 112 96 A6 6 0 1 1 100 96 Z" fill="#6ee7b7" class="anim-drop-3"/>
+              <path d="M42 112 L138 112 L124 148 Q90 156 56 148 Z" fill="#d4af37" stroke="#fff4c4" stroke-width="2"/>
+              <ellipse cx="90" cy="112" rx="48" ry="9" fill="#0f4c3a" stroke="#e5c158" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <div class="text-center md:text-left">
+            <div class="font-display text-4xl sm:text-5xl font-bold text-goldChampagne mb-3">
+              1,500 Companions
+            </div>
+            <p class="slide-lead text-parchment">
+              There were <span class="reel-highlight">1,500 of them and they had run out of water</span>. The Prophet ﷺ placed his hand into the vessel, and <span class="reel-highlight">water gushed forth from between his fingers</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 (6/32): Logical Demonstration 1 — Refuting illusion & the stadium analogy -->
+    <section class="slide" data-slide="5" data-title="06. Demonstration 1: Refutation & Stadium Analogy" data-category="Logical Demonstration" data-bg="scene-mihrab">
+      <div class="max-w-6xl w-full">
+        <div class="text-center mb-4 stagger-1">
+          <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Logical Demonstration • Step 1 / 3</span>
+          <h2 class="font-serif slide-title font-bold text-goldChampagne mt-1">
+            Refuting illusion & the stadium analogy
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+          <div class="stagger-2 mushaf-cartouche p-5 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-goldAntique/20 border border-goldAntique/60 text-goldChampagne text-xs font-bold uppercase mb-2.5">
+                1. Multiple sensory proof
+              </span>
+              <h3 class="font-display text-xl font-bold text-goldChampagne mb-2">Sight, touch, and survival</h3>
+              <p class="text-base text-parchment leading-relaxed">
+                The <span class="reel-highlight">1,500 companions</span> drank from it and also bore witness by touch. Moreover, they did not perish from lack of water.
+              </p>
+            </div>
+            <p class="mt-3 pt-2.5 border-t border-goldAntique/30 text-sm font-bold text-goldChampagne">
+              → Additional proof that this water was real.
+            </p>
+          </div>
+
+          <div class="stagger-3 mushaf-cartouche p-5 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-goldAntique/20 border border-goldAntique/60 text-goldChampagne text-xs font-bold uppercase mb-2.5">
+                2. Impossibility of collusion
+              </span>
+              <h3 class="font-display text-xl font-bold text-goldChampagne mb-2">Convergence of 1,500 witnesses</h3>
+              <p class="text-base text-parchment leading-relaxed">
+                Given how many of them reported the exact same event, no one could doubt what they said: how could so many people have conspired to lie?
+              </p>
+            </div>
+            <p class="mt-3 pt-2.5 border-t border-goldAntique/30 text-sm font-bold text-goldChampagne">
+              → An event witnessed by so many people is undeniably true.
+            </p>
+          </div>
+
+          <div class="stagger-4 mushaf-parchment p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-block px-3 py-1 rounded-full bg-emeraldDeep text-goldChampagne text-xs font-bold uppercase">
+                  3. The stadium analogy
+                </span>
+                <svg viewBox="0 0 96 56" class="w-22 h-13 shrink-0">
+                  <ellipse cx="48" cy="28" rx="34" ry="18" fill="#0f4c3a" stroke="#d4af37" stroke-width="2.5"/>
+                  <ellipse cx="48" cy="28" rx="19" ry="9.5" fill="#10b981" stroke="#faf5e6" stroke-width="1"/>
+                  <circle cx="12" cy="11" r="3.5" fill="#d4af37" class="anim-stadium-dot"/>
+                  <circle cx="84" cy="11" r="3.5" fill="#d4af37" class="anim-stadium-dot" style="animation-delay:0.4s"/>
+                  <circle cx="12" cy="45" r="3.5" fill="#d4af37" class="anim-stadium-dot" style="animation-delay:0.8s"/>
+                  <circle cx="84" cy="45" r="3.5" fill="#d4af37" class="anim-stadium-dot" style="animation-delay:1.2s"/>
+                </svg>
+              </div>
+              <p class="text-sm sm:text-base text-emeraldDeep font-semibold leading-relaxed">
+                Outside a <span class="reel-highlight-dark">stadium</span>, if numerous people coming out tell us there is a pitch inside, who among us would disbelieve them?
+              </p>
+            </div>
+            <p class="mt-2.5 pt-2 border-t border-goldAntique/50 text-xs sm:text-sm font-bold text-emeraldMid">
+              → Rational certainty established.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 (7/32): Logical Demonstration 2 — Mass Transmission (Tawâtur) & Historical Certainty -->
+    <section class="slide" data-slide="6" data-title="07. Demonstration 2: Tawâtur & History" data-category="Logical Demonstration" data-bg="scene-quran">
+      <div class="max-w-6xl w-full">
+        <div class="text-center mb-4 stagger-1">
+          <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Logical Demonstration • Step 2 / 3</span>
+          <h2 class="font-serif slide-title font-bold text-goldChampagne mt-1">
+            Mass Transmission (Tawâtur) & historical certainty
+          </h2>
+        </div>
+
+        <div class="space-y-4 max-w-5xl mx-auto">
+          <div class="stagger-2 mushaf-cartouche p-5">
+            <p class="text-xs uppercase tracking-widest text-goldAntique font-bold mb-2.5">Unbroken chain of mass transmission (Tawâtur)</p>
+            <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center">
+              <div class="flex-1 p-3.5 rounded-xl bg-emeraldMid/90 border border-goldAntique/50 w-full">
+                <p class="font-bold text-goldChampagne text-base sm:text-lg">This large multitude of witnesses</p>
+              </div>
+              <span class="text-2xl font-bold text-goldAntique animate-pulse">⇒</span>
+              <div class="flex-1 p-3.5 rounded-xl bg-emeraldMid/90 border border-goldAntique/50 w-full">
+                <p class="font-bold text-goldChampagne text-base sm:text-lg">Transmitted it to another multitude</p>
+              </div>
+              <span class="text-2xl font-bold text-goldAntique animate-pulse">⇒</span>
+              <div class="flex-1 p-3.5 rounded-xl bg-emeraldMid/90 border border-goldAntique/50 w-full">
+                <p class="font-bold text-goldChampagne text-base sm:text-lg">Down to our own day (guaranteed reliability)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="stagger-3 mushaf-cartouche p-5 sm:p-6">
+              <p class="text-xs uppercase tracking-widest text-goldAntique font-bold mb-2">Historical example (Napoleon)</p>
+              <p class="text-base sm:text-lg text-parchment leading-relaxed">
+                Even without a photograph, we believe that <span class="reel-highlight">Napoleon</span> placed the crown on his own head at his coronation: that information reaches us in the exact same way.
+              </p>
+            </div>
+
+            <div class="stagger-4 mushaf-parchment p-5 sm:p-6 flex flex-col justify-center">
+              <p class="text-xs uppercase tracking-widest text-emeraldMid font-bold mb-2">Certainty regarding the Prophet ﷺ</p>
+              <p class="text-base sm:text-xl font-bold text-emeraldDeep leading-relaxed">
+                We therefore have certainty that this man named <strong class="font-extrabold">Muhammad, son of ‘Abdullâh</strong> is a prophet, because God granted him a proof demonstrating that he spoke the truth.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 (8/32): Logical Demonstration 3 — Proof of the unity of the prophetic message -->
+    <section class="slide" data-slide="7" data-title="08. Demonstration 3: Proof of Unity" data-category="Logical Demonstration" data-bg="scene-cosmos">
+      <div class="max-w-5xl w-full">
+        <div class="text-center mb-4 stagger-1">
+          <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Logical Demonstration • Step 3 / 3</span>
+          <h2 class="font-serif slide-title font-bold text-goldChampagne mt-1">
+            Proof of the unity of the prophetic message
+          </h2>
+        </div>
+
+        <div class="space-y-3.5 max-w-4xl mx-auto">
+          <div class="stagger-2 mushaf-cartouche p-5 flex items-start gap-4">
+            <span class="px-3.5 py-1.5 rounded-lg bg-goldAntique text-nightBlack font-display font-bold text-sm shrink-0">PROOF 1</span>
+            <div>
+              <p class="text-base sm:text-lg text-parchment leading-relaxed">
+                A miracle is a <span class="reel-highlight">sign from God</span> showing that this prophet is truthful.
+              </p>
+            </div>
+          </div>
+
+          <div class="stagger-3 mushaf-cartouche p-5 flex items-start gap-4">
+            <span class="px-3.5 py-1.5 rounded-lg bg-goldAntique text-nightBlack font-display font-bold text-sm shrink-0">PROOF 2</span>
+            <div>
+              <p class="text-base sm:text-lg text-parchment leading-relaxed">
+                God informs us that one prophet is truthful and that another is also truthful: <span class="reel-highlight">how could two truthful messengers contradict one another?</span> That is impossible.
+              </p>
+            </div>
+          </div>
+
+          <div class="stagger-4 mushaf-parchment p-5 sm:p-6 flex items-start gap-4">
+            <span class="px-3.5 py-1.5 rounded-lg bg-emeraldDeep text-goldChampagne font-display font-bold text-sm shrink-0">CONCLUSION</span>
+            <div>
+              <p class="text-base sm:text-xl font-bold text-emeraldDeep leading-relaxed">
+                It is impossible for the prophets to have contradictory messages: we therefore conclude that <span class="reel-highlight-dark">they all brought the exact same message</span>!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 (9/32): Prophets mentioned in the Bible and Islamic tradition -->
+    <section class="slide" data-slide="8" data-title="09. The 21 Prophets (Bible & Islam)" data-category="Prophetic Chain" data-bg="scene-quran">
+      <div class="max-w-6xl w-full">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4 stagger-1">
+          <div>
+            <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">The Same Message Across the Ages</span>
+            <h2 class="font-serif slide-title font-bold text-goldChampagne mt-1">Prophets mentioned in the Bible and Islamic tradition</h2>
+          </div>
+          <input id="prophetSearchInput" type="text" placeholder="Filter (e.g., 'Îsâ, Jesus, Mûsâ, Nûh)..." class="w-full md:w-80 px-5 py-3 rounded-full bg-nightBlack/90 border border-goldAntique/60 text-base text-parchment placeholder-parchment/55 focus:outline-none focus:border-goldChampagne" />
+        </div>
+
+        <div class="stagger-2 mushaf-cartouche p-4 sm:p-6 max-h-[56vh] overflow-y-auto">
+          <div id="prophetsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 (10/32): Where do apparent contradictions come from? -->
+    <section class="slide" data-slide="9" data-title="10. Where do contradictions come from?" data-category="Pure Belief" data-bg="scene-quran">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Torah, Gospel, and Quran: belief regarding God Himself</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-1 mb-4">
+          Where do apparent contradictions come from?
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-5 sm:p-6 mb-4">
+          <p class="quran-arabic-dual text-emeraldDeep font-bold" dir="rtl" lang="ar">
+            اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ
+          </p>
+          <p class="quran-translation-main mt-1">
+            “Neither drowsiness overtakes Him nor sleep.”
+            <span class="block text-sm sm:text-base font-sans font-semibold text-emeraldMid mt-1">(vs Genesis 2:2-3 where it states that God rested on the seventh day)</span>
+          </p>
+        </div>
+
+        <div class="stagger-4 mushaf-parchment p-5 sm:p-6">
+          <p class="quran-arabic-dual text-emeraldDeep font-bold" dir="rtl" lang="ar">
+            لَمْ يَلِدْ وَلَمْ يُولَدْ
+          </p>
+          <p class="quran-translation-main mt-1">
+            “He neither begets nor is He begotten.”
+            <span class="block text-sm sm:text-base font-sans font-semibold text-emeraldMid mt-1">(vs John 10:36)</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 (11/32): Preservation of texts & the Greek manuscript -->
+    <section class="slide" data-slide="10" data-title="11. Preservation of Texts & Greek Manuscript" data-category="Textual Analysis" data-bg="scene-quran">
+      <div class="max-w-6xl w-full">
+        <div class="text-center mb-3 stagger-1">
+          <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Origin of alterations and translations</span>
+          <h2 class="font-serif slide-title font-bold text-goldChampagne mt-1">
+            Preservation of texts & the oldest Greek manuscript
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="stagger-2 lg:col-span-5 mushaf-cartouche p-5 sm:p-6 flex flex-col justify-between space-y-3">
+            <div class="flex items-center gap-3 pb-2 border-b border-goldAntique/30">
+              <svg viewBox="0 0 200 100" class="w-24 h-12 shrink-0">
+                <line x1="100" y1="20" x2="100" y2="90" stroke="#d4af37" stroke-width="4"/>
+                <rect x="70" y="88" width="60" height="7" rx="3" fill="#d4af37"/>
+                <g class="anim-balance">
+                  <line x1="35" y1="55" x2="165" y2="55" stroke="#e5c158" stroke-width="3.5"/>
+                  <path d="M22 55 L48 55 L35 76 Z" fill="#10b981"/>
+                  <path d="M152 55 L178 55 L165 76 Z" fill="#d4af37"/>
+                </g>
+              </svg>
+              <p class="text-xs sm:text-sm text-goldChampagne font-bold">
+                Original Language (Syriac / Hebrew) vs Greek Translation
+              </p>
+            </div>
+
+            <p class="text-sm sm:text-base text-parchment leading-relaxed">
+              • <strong class="text-goldChampagne">The Torah:</strong> The Old Testament itself states numerous times that the Children of Israel lost and forgot the Torah (absence of <em>Tawâtur</em>).
+            </p>
+            <p class="text-sm sm:text-base text-parchment leading-relaxed">
+              • <strong class="text-goldChampagne">The Gospel:</strong> Revealed to Jesus in <span class="reel-highlight">Syriac</span> (and Jesus also spoke <span class="reel-highlight">Hebrew</span>), yet the oldest surviving version is in <span class="reel-highlight">Greek</span> — and whenever there is translation, there is interpretation.
+            </p>
+          </div>
+
+          <div class="stagger-3 lg:col-span-7 mushaf-parchment p-4 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1 pb-2">
+              <span class="text-xs sm:text-sm font-bold text-emeraldDeep">Oldest version of the New Testament (Greek Manuscript — 4 columns per page)</span>
+              <button type="button" id="toggleCodexZoomBtn" onclick="toggleCodexZoom()" class="px-3.5 py-1 rounded-full bg-emeraldDeep text-goldChampagne text-xs font-bold hover:bg-emeraldMid transition cursor-pointer">
+                🔍 Zoom In / Out
+              </button>
+            </div>
+
+            <div class="relative w-full h-56 sm:h-64 rounded-xl overflow-hidden border-2 border-goldAntique bg-[#f5efe0] flex items-center justify-center shadow-inner">
+              <img
+                id="codexImageElement"
+                src="IMG_1057.jpg"
+                alt="Oldest Greek manuscript of the New Testament (Codex Sinaiticus on double page with 4 columns)"
+                onclick="toggleCodexZoom()"
+                onerror="this.style.display='none'; document.getElementById('codexFallbackSvg').classList.remove('hidden');"
+                class="w-full h-full object-contain transition-transform duration-500 ease-out cursor-zoom-in"
+              />
+
+              <svg id="codexFallbackSvg" viewBox="0 0 800 460" onclick="toggleCodexZoom()" class="hidden w-full h-full object-contain transition-transform duration-500 ease-out cursor-zoom-in" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="460" fill="#f7f4ec"/>
+                <rect x="48" y="28" width="704" height="404" rx="4" fill="#4e2615" stroke="#2c1308" stroke-width="3"/>
+                <rect x="64" y="34" width="672" height="390" fill="#d8cbb0"/>
+                <path d="M84 36 Q240 42 400 50 Q560 42 716 36 L724 416 Q560 422 400 412 Q240 422 76 416 Z" fill="#f4ebd4" stroke="#b9a57c" stroke-width="1.5"/>
+                <line x1="400" y1="48" x2="400" y2="414" stroke="#9e8960" stroke-width="2.5"/>
+                <g fill="#6d4c2f" font-family="serif" font-size="6.2" letter-spacing="0.4">
+                  <text x="115" y="75">ΥΓΙΗΣΓΕΝΕΣΘΑΙ</text><text x="115" y="85">ΤΙΣΚΑΙΟΝΑΥΤΩ</text><text x="115" y="95">ΠΡΟΣΕΠΗΝΕΝΚΕΝ</text><text x="115" y="105">ΑΕΘΕΝΩΝΚΕΑΝ</text><text x="115" y="115">ΘΡΩΠΟΝΟΥΚΕΧΩ</text><text x="115" y="125">ΙΝΑΟΤΑΝΤΑΡΑΧΘΗ</text><text x="115" y="135">ΤΟΥΔΩΡΒΑΛΗΜΕ</text><text x="115" y="145">ΕΙΣΤΗΝΚΟΛΥΜΒΗΘΡΑΝ</text><text x="115" y="155">ΕΝΩΔΕΕΡΧΟΜΑΙ</text><text x="115" y="165">ΕΓΩΑΛΛΟΣΠΡΟ</text><text x="115" y="175">ΜΟΥΚΑΤΑΒΑΙΝΕΙ</text><text x="115" y="185">ΛΕΓΕΙΑΥΤΩΟΙΣ</text><text x="115" y="195">ΕΓΕΙΡΕΑΡΟΝΤΟΝ</text><text x="115" y="205">ΚΡΑΒΑΤΤΟΝΣΟΥ</text><text x="115" y="215">ΚΑΙΠΕΡΙΠΑΤΕΙ</text><text x="115" y="225">ΚΑΙΕΥΘΕΩΣΕΓΕΝΕΤΟ</text><text x="115" y="235">ΥΓΙΗΣΟΑΝΘΡΩΠΟΣ</text><text x="115" y="245">ΚΑΙΗΡΕΝΤΟΝΚΡΑ</text><text x="115" y="255">ΒΑΤΤΟΝΑΥΤΟΥ</text><text x="115" y="265">ΚΑΙΠΕΡΙΕΠΑΤΕΙ</text><text x="115" y="275">ΗΝΔΕΣΑΒΒΑΤΟΝ</text><text x="115" y="285">ΕΝΕΚΕΙΝΗΤΗΗΜΕΡΑ</text><text x="115" y="295">ΕΛΕΓΟΝΟΥΝΟΙΙΟΥ</text><text x="115" y="305">ΔΑΙΟΙΤΩΤΕΘΕΡΑ</text><text x="115" y="315">ΠΕΥΜΕΝΩΣΑΒΒΑΤΟΝ</text><text x="115" y="325">ΕΣΤΙΝΚΑΙΟΥΚΕΞΕΣΤΙΝ</text><text x="115" y="335">ΣΟΙΑΡΑΙΤΟΝΚΡΑ</text><text x="115" y="345">ΒΑΤΤΟΝΣΟΥ</text><text x="115" y="355">ΑΠΕΚΡΙΘΗΑΥΤΟΙΣ</text><text x="115" y="365">ΟΠΟΙΗΣΑΣΜΕΥΓΙΗ</text>
+
+                  <text x="186" y="75">ΧΕΙΡΟΝΤΙΣΟΙΓΕΝΗ</text><text x="186" y="85">ΤΑΙ</text><text x="186" y="95">ΑΠΗΛΘΕΝΟΑΝΘΡΩ</text><text x="186" y="105">ΠΟΣΚΑΙΕΙΠΕΝΤΟΙΣ</text><text x="186" y="115">ΙΟΥΔΑΙΟΙΣΟΤΙΙΣ</text><text x="186" y="125">ΕΣΤΙΝΟΠΟΙΗΣΑΣ</text><text x="186" y="135">ΜΕΥΓΙΗΚΑΙΔΙΑ</text><text x="186" y="145">ΤΟΥΤΟΕΔΙΩΚΟΝ</text><text x="186" y="155">ΤΟΝΙΝΟΙΙΟΥΔΑΙΟΙ</text><text x="186" y="165">ΟΤΙΤΑΥΤΑΕΠΟΙΕΙΕΝ</text><text x="186" y="175">ΣΑΒΒΑΤΩ</text><text x="186" y="185">ΟΔΕΑΠΕΚΡΙΝΑΤΟ</text><text x="186" y="195">ΑΥΤΟΙΣΟΠΑΤΗΡ</text><text x="186" y="205">ΜΟΥΕΩΣΑΡΤΙΕΡ</text><text x="186" y="215">ΓΑΖΕΤΑΙΚΑΓΩΕΡ</text><text x="186" y="225">ΓΑΖΟΜΑΙΔΙΑΤΟΥΤΟ</text><text x="186" y="235">ΟΥΝΜΑΛΛΟΝΕΖΗΤΟΥΝ</text><text x="186" y="245">ΑΥΤΟΝΟΙΙΟΥΔΑΙΟΙ</text><text x="186" y="255">ΑΠΟΚΤΕΙΝΑΙΟΤΙ</text><text x="186" y="265">ΟΥΜΟΝΟΝΕΛΥΕΝ</text><text x="186" y="275">ΤΟΣΑΒΒΑΤΟΝΑΛΛΑ</text><text x="186" y="285">ΚΑΙΠΑΤΕΡΑΙΔΙΟΝ</text><text x="186" y="295">ΕΛΕΓΕΝΤΟΝΘΝ</text><text x="186" y="305">ΙΣΟΝΕΑΥΤΟΝΠΟΙΩΝ</text><text x="186" y="315">ΤΩΘΩΑΠΕΚΡΙΝΑΤΟ</text><text x="186" y="325">ΟΥΝΟΙΣΚΑΙΕΙΠΕΝ</text><text x="186" y="335">ΑΥΤΟΙΣΑΜΗΝΑΜΗΝ</text><text x="186" y="345">ΛΕΓΩΥΜΙΝΟΥΔΥ</text><text x="186" y="355">ΝΑΤΑΙΟΥΣΠΟΙΕΙΝ</text><text x="186" y="365">ΑΦΕΑΥΤΟΥΟΥΔΕΝ</text>
+
+                  <text x="256" y="75">ΚΡΙΣΙΝΠΑΣΑΝΔΕ</text><text x="256" y="85">ΔΩΚΕΝΤΩΥΩΙΝΑ</text><text x="256" y="95">ΠΑΝΤΕΣΤΙΜΩΣΙ</text><text x="256" y="105">ΤΟΝΥΝΚΑΘΩΣ</text><text x="256" y="115">ΤΙΜΩΣΙΤΟΝΠΡΑ</text><text x="256" y="125">ΟΜΗΤΙΜΩΝΤΟΝ</text><text x="256" y="135">ΥΝΟΥΤΙΜΑΤΟΝ</text><text x="256" y="145">ΠΡΑΤΟΝΠΕΜΨΑΝ</text><text x="256" y="155">ΤΑΑΥΤΟΝ</text><text x="256" y="165">ΑΜΗΝΑΜΗΝΛΕΓΩ</text><text x="256" y="175">ΥΜΙΝΟΤΙΟΤΟΝ</text><text x="256" y="185">ΛΟΓΟΝΜΟΥΑΚΟΥΩΝ</text><text x="256" y="195">ΚΑΙΠΙΣΤΕΥΩΝΤΩ</text><text x="256" y="205">ΠΕΜΨΑΝΤΙΜΕ</text><text x="256" y="215">ΕΧΕΙΖΩΗΝΑΙΩΝΙΟΝ</text><text x="256" y="225">ΚΑΙΕΙΣΚΡΙΣΙΝΟΥΚ</text><text x="256" y="235">ΕΡΧΕΤΑΙΑΛΛΑΜΕ</text><text x="256" y="245">ΤΑΒΕΒΗΚΕΝΕΚΤΟΥ</text><text x="256" y="255">ΘΑΝΑΤΟΥΕΙΣΤΗΝ</text><text x="256" y="265">ΖΩΗΝ</text><text x="256" y="275">ΑΜΗΝΑΜΗΝΛΕΓΩ</text><text x="256" y="285">ΥΜΙΝΟΤΙΕΡΧΕΤΑΙ</text><text x="256" y="295">ΩΡΑΚΑΙΝΥΝΕΣΤΙΝ</text><text x="256" y="305">ΟΤΕΟΙΝΕΚΡΟΙΑΚΟΥ</text><text x="256" y="315">ΣΟΝΤΑΙΤΗΣΦΩΝΗΣ</text><text x="256" y="325">ΤΟΥΥΥΤΟΥΘΥΚΑΙ</text><text x="256" y="335">ΟΙΑΚΟΥΣΑΝΤΕΣ</text><text x="256" y="345">ΖΗΣΟΥΣΙΝΩΣΠΕΡ</text><text x="256" y="355">ΓΑΡΟΠΡΕΧΕΙΖΩΗΝ</text><text x="256" y="365">ΕΝΕΑΥΤΩΟΥΤΩΣ</text>
+
+                  <text x="325" y="75">ΚΑΘΩΣΑΚΟΥΩΚΡΙΝΩ</text><text x="325" y="85">ΚΑΙΗΚΡΙΣΙΣΗΕΜΗ</text><text x="325" y="95">ΔΙΚΑΙΑΕΣΤΙΝΟΤΙ</text><text x="325" y="105">ΟΥΖΗΤΩΤΟΘΕΛΗΜΑ</text><text x="325" y="115">ΤΟΕΜΟΝΑΛΛΑΤΟ</text><text x="325" y="125">ΘΕΛΗΜΑΤΟΥΠΕΜ</text><text x="325" y="135">ΨΑΝΤΟΣΜΕ</text><text x="325" y="145">ΕΑΝΕΓΩΜΑΡΤΥΡΩ</text><text x="325" y="155">ΠΕΡΙΕΜΑΥΤΟΥΗ</text><text x="325" y="165">ΜΑΡΤΥΡΙΑΜΟΥ</text><text x="325" y="175">ΟΥΚΕΣΤΙΝΑΛΗΘΗΣ</text><text x="325" y="185">ΑΛΛΟΣΕΣΤΙΝΟΜΑΡ</text><text x="325" y="195">ΤΥΡΩΝΠΕΡΙΕΜΟΥ</text><text x="325" y="205">ΚΑΙΟΙΔΑΟΤΙΑΛΗ</text><text x="325" y="215">ΘΗΣΕΣΤΙΝΗΜΑΡ</text><text x="325" y="225">ΤΥΡΙΑΗΝΜΑΡΤΥ</text><text x="325" y="235">ΡΕΙΠΕΡΙΕΜΟΥ</text><text x="325" y="245">ΥΜΕΙΣΑΠΕΣΤΑΛΚΑ</text><text x="325" y="255">ΤΕΠΡΟΣΙΩΑΝΝΗΝ</text><text x="325" y="265">ΚΑΙΜΕΜΑΡΤΥΡΗ</text><text x="325" y="275">ΚΕΝΤΗΑΛΗΘΕΙΑ</text><text x="325" y="285">ΕΓΩΔΕΟΥΠΑΡΑ</text><text x="325" y="295">ΑΝΘΡΩΠΟΥΤΗΝ</text><text x="325" y="305">ΜΑΡΤΥΡΙΑΝΛΑΜ</text><text x="325" y="315">ΒΑΝΩΑΛΛΑΤΑΥΤΑ</text><text x="325" y="325">ΛΕΓΩΙΝΑΥΜΕΙΣ</text><text x="325" y="335">ΣΩΘΗΤΕΕΚΕΙΝΟΣ</text><text x="325" y="345">ΗΝΟΛΥΧΝΟΣΟΚΑΙ</text><text x="325" y="355">ΟΜΕΝΟΣΚΑΙΦΑΙΝΩΝ</text><text x="325" y="365">ΥΜΕΙΣΔΕΗΘΕΛΗΣΑ</text>
+                </g>
+
+                <g fill="#6d4c2f" font-family="serif" font-size="6.2" letter-spacing="0.4">
+                  <text x="418" y="75">ΤΟΥΠΡΟΣΠΟΤΕΑΜΗΝ</text><text x="418" y="85">ΛΕΓΩΥΜΙΝΟΥΜΩ</text><text x="418" y="95">ΥΣΗΣΔΕΔΩΚΕΝΥΜΙΝ</text><text x="418" y="105">ΤΟΝΑΡΤΟΝΕΚΤΟΥ</text><text x="418" y="115">ΟΥΡΑΝΟΥΑΛΛΟΠΡ</text><text x="418" y="125">ΜΟΥΔΙΔΩΣΙΝΥΜΙΝ</text><text x="418" y="135">ΤΟΝΑΡΤΟΝΕΚΤΟΥ</text><text x="418" y="145">ΟΥΡΑΝΟΥΤΟΝΑΛΗ</text><text x="418" y="155">ΘΙΝΟΝΟΓΑΡΑΡΤΟΣ</text><text x="418" y="165">ΤΟΥΘΥΕΣΤΙΝΟΚΑΤΑ</text><text x="418" y="175">ΒΑΙΝΩΝΕΚΤΟΥΟΥ</text><text x="418" y="185">ΡΑΝΟΥΚΑΙΖΩΗΝΔΙ</text><text x="418" y="195">ΔΟΥΣΤΩΚΟΣΜΩ</text><text x="418" y="205">ΕΙΠΟΝΟΥΝΠΡΟΣΑΥ</text><text x="418" y="215">ΤΟΝΚΕΠΑΝΤΟΤΕ</text><text x="418" y="225">ΔΟΣΗΜΙΝΤΟΝΑΡΤΟΝ</text><text x="418" y="235">ΤΟΥΤΟΝΕΙΠΕΝΔΕ</text><text x="418" y="245">ΑΥΤΟΙΣΟΙΣΕΓΩΕΙΜΙ</text><text x="418" y="255">ΟΑΡΤΟΣΤΗΣΖΩΗΣ</text><text x="418" y="265">ΟΕΡΧΟΜΕΝΟΣΠΡΟΣ</text><text x="418" y="275">ΕΜΕΟΥΜΗΠΕΙΝΑΣΗ</text><text x="418" y="285">ΚΑΙΟΠΙΣΤΕΥΩΝΕΙΣ</text><text x="418" y="295">ΕΜΕΟΥΜΗΔΙΨΗΣΗ</text><text x="418" y="305">ΠΩΠΟΤΕΑΛΛΕΙΠΟΝ</text><text x="418" y="315">ΥΜΙΝΟΤΙΚΑΙΕΩΡΑ</text><text x="418" y="325">ΚΑΤΕΜΕΚΑΙΟΥΠΙΣ</text><text x="418" y="335">ΤΕΥΕΤΕΠΑΝΟΔΙΔΩ</text><text x="418" y="345">ΣΙΝΜΟΙΟΠΡΠΡΟΣ</text><text x="418" y="355">ΕΜΕΗΞΕΙΚΑΙΤΟΝ</text><text x="418" y="365">ΕΡΧΟΜΕΝΟΝΠΡΟΣ</text>
+
+                  <text x="488" y="75">ΠΕΡΙΓΑΡΕΜΟΥΕΚΕΙ</text><text x="488" y="85">ΝΟΣΕΓΡΑΨΕΝΕΙΔΕ</text><text x="488" y="95">ΤΟΙΣΕΚΕΙΝΟΥΓΡΑΜ</text><text x="488" y="105">ΜΑΣΙΝΟΥΠΙΣΤΕΥΕΤΕ</text><text x="488" y="115">ΠΩΣΤΟΙΣΕΜΟΙΣΡΗ</text><text x="488" y="125">ΜΑΣΙΝΠΙΣΤΕΥΣΕΤΕ</text><text x="488" y="135">ΜΕΤΑΤΑΥΤΑΑΠΗΛ</text><text x="488" y="145">ΘΕΝΟΙΣΠΕΡΑΝΤΗΣ</text><text x="488" y="155">ΘΑΛΑΣΣΗΣΤΗΣΓΑΛΙ</text><text x="488" y="165">ΛΑΙΑΣΤΗΣΤΙΒΕΡΙΑ</text><text x="488" y="175">ΔΟΣΗΚΟΛΟΥΘΕΙΔΕ</text><text x="488" y="185">ΑΥΤΩΟΧΛΟΣΠΟΛΥΣ</text><text x="488" y="195">ΟΤΙΕΘΕΩΡΟΥΝΤΑ</text><text x="488" y="205">ΣΗΜΕΙΑΑΕΠΟΙΕΙ</text><text x="488" y="215">ΕΠΙΤΩΝΑΣΘΕΝΟΥΝ</text><text x="488" y="225">ΤΩΝΑΝΗΛΘΕΝΔΕ</text><text x="488" y="235">ΕΙΣΤΟΟΡΟΣΟΙΣΚΑΙ</text><text x="488" y="245">ΕΚΕΙΕΚΑΘΗΤΟΜΕΤΑ</text><text x="488" y="255">ΤΩΝΜΑΘΗΤΩΝΑΥ</text><text x="488" y="265">ΤΟΥΗΝΔΕΕΓΓΥΣΤΟ</text><text x="488" y="275">ΠΑΣΧΑΗΕΟΡΤΗΤΩΝ</text><text x="488" y="285">ΙΟΥΔΑΙΩΝ</text><text x="488" y="295">ΕΠΑΡΑΣΟΥΝΤΟΥΣ</text><text x="488" y="305">ΟΦΘΑΛΜΟΥΣΟΙΣΚΑΙ</text><text x="488" y="315">ΘΕΑΣΑΜΕΝΟΣΟΤΙ</text><text x="488" y="325">ΠΟΛΥΣΟΧΛΟΣΕΡΧΕ</text><text x="488" y="335">ΤΑΙΠΡΟΣΑΥΤΟΝ</text><text x="488" y="345">ΛΕΓΕΙΠΡΟΣΦΙΛΙΠ</text><text x="488" y="355">ΠΟΝΠΟΘΕΝΑΓΟΡΑ</text><text x="488" y="365">ΣΩΜΕΝΑΡΤΟΥΣΙΝΑ</text>
+
+                  <text x="558" y="75">ΠΟΝΩΦΕΛΕΙΟΥΔΕΝ</text><text x="558" y="85">ΤΑΡΗΜΑΤΑΑΕΓΩΛΕ</text><text x="558" y="95">ΛΑΛΗΚΑΥΜΙΝΠΝΑ</text><text x="558" y="105">ΕΣΤΙΝΚΑΙΖΩΗΕΣΤΙΝ</text><text x="558" y="115">ΑΛΛΕΙΣΙΝΕΞΥΜΩΝ</text><text x="558" y="125">ΤΙΝΕΣΟΙΟΥΠΙΣΤΕΥ</text><text x="558" y="135">ΟΥΣΙΝΗΔΕΙΓΑΡΕΞ</text><text x="558" y="145">ΑΡΧΗΣΟΙΣΤΙΝΕΣ</text><text x="558" y="155">ΕΙΣΙΝΟΙΜΗΠΙΣΤΕΥ</text><text x="558" y="165">ΟΝΤΕΣΚΑΙΤΙΣΕΣΤΙΝ</text><text x="558" y="175">ΟΠΑΡΑΔΩΣΩΝΑΥΤΟΝ</text><text x="558" y="185">ΚΑΙΕΛΕΓΕΝΔΙΑΤΟΥ</text><text x="558" y="195">ΤΟΕΙΡΗΚΑΥΜΙΝΟΤΙ</text><text x="558" y="205">ΟΥΔΕΙΣΔΥΝΑΤΑΙΕΛ</text><text x="558" y="215">ΘΕΙΝΠΡΟΣΜΕΕΑΝ</text><text x="558" y="225">ΜΗΗΔΕΔΟΜΕΝΟΝ</text><text x="558" y="235">ΑΥΤΩΕΚΤΟΥΠΡΣ</text><text x="558" y="245">ΕΚΤΟΥΤΟΥΠΟΛΛΟΙ</text><text x="558" y="255">ΤΩΝΜΑΘΗΤΩΝΑΥ</text><text x="558" y="265">ΤΟΥΑΠΗΛΘΟΝΕΙΣ</text><text x="558" y="275">ΤΑΟΠΙΣΩΚΑΙΟΥΚΕΤΙ</text><text x="558" y="285">ΜΕΤΑΥΤΟΥΠΕΡΙΕ</text><text x="558" y="295">ΠΑΤΟΥΝΕΙΠΕΝΟΥΝ</text><text x="558" y="305">ΟΙΣΤΟΙΣΔΩΔΕΚΑΜΗ</text><text x="558" y="315">ΚΑΙΥΜΕΙΣΘΕΛΕΤΕ</text><text x="558" y="325">ΥΠΑΓΕΙΝΑΠΕΚΡΙΘΗ</text><text x="558" y="335">ΑΥΤΩΣΙΜΩΝΠΕΤΡΟΣ</text><text x="558" y="345">ΚΕΠΡΟΣΤΙΝΑΑΠΕ</text><text x="558" y="355">ΛΕΥΣΟΜΕΘΑΡΗΜΑΤΑ</text><text x="558" y="365">ΖΩΗΣΑΙΩΝΙΟΥΕΧΕΙΣ</text>
+
+                  <text x="628" y="75">ΩΣΔΕΟΤΕΛΘΕΝΤΗΝ</text><text x="628" y="85">ΓΗΝΕΙΣΤΗΝΓΑΛΙΛΑΙΑΝ</text><text x="628" y="95">ΕΔΕΞΑΝΤΟΑΥΤΟΝΟΙ</text><text x="628" y="105">ΓΑΛΙΛΑΙΟΙΠΑΝΤΑ</text><text x="628" y="115">ΕΩΡΑΚΟΤΕΣΑΕΠΟΙ</text><text x="628" y="125">ΗΣΕΝΕΝΙΕΡΟΣΟΛΥ</text><text x="628" y="135">ΜΟΙΣΕΝΤΗΕΟΡΤΗ</text><text x="628" y="145">ΚΑΙΓΑΡΑΥΤΟΙΗΛΘΟΝ</text><text x="628" y="155">ΕΙΣΤΗΝΕΟΡΤΗΝ</text><text x="628" y="165">ΗΛΘΕΝΟΥΝΠΑΛΙΝ</text><text x="628" y="175">ΕΙΣΤΗΝΚΑΝΑΤΗΣ</text><text x="628" y="185">ΓΑΛΙΛΑΙΑΣΟΠΟΥΕ</text><text x="628" y="195">ΠΟΙΗΣΕΝΤΟΥΔΩΡ</text><text x="628" y="205">ΟΙΝΟΝΚΑΙΗΝΤΙΣ</text><text x="628" y="215">ΒΑΣΙΛΙΚΟΣΟΥΟΥΙΟΣ</text><text x="628" y="225">ΗΣΘΕΝΕΙΕΝΚΑΦΑΡ</text><text x="628" y="235">ΝΑΟΥΜΟΥΤΟΣΑΚΟΥ</text><text x="628" y="245">ΣΑΣΟΤΙΙΣΗΚΕΙΕΚ</text><text x="628" y="255">ΤΗΣΙΟΥΔΑΙΑΣΕΙΣ</text><text x="628" y="265">ΤΗΝΓΑΛΙΛΑΙΑΝΑΠΗΛ</text><text x="628" y="275">ΘΕΝΠΡΟΣΑΥΤΟΝ</text><text x="628" y="285">ΚΑΙΗΡΩΤΑΙΝΑΚΑΤΑ</text><text x="628" y="295">ΒΗΚΑΙΙΑΣΗΤΑΙΑΥ</text><text x="628" y="305">ΤΟΥΤΟΝΥΝΗΜΕΛ</text><text x="628" y="315">ΛΕΝΓΑΡΑΠΟΘΝΗΣ</text><text x="628" y="325">ΚΕΙΝΕΙΠΕΝΟΥΝ</text><text x="628" y="335">ΟΙΣΠΡΟΣΑΥΤΟΝΕΑΝ</text><text x="628" y="345">ΜΗΣΗΜΕΙΑΚΑΙΤΕΡΑ</text><text x="628" y="355">ΤΑΙΔΗΤΕΟΥΜΗΠΙΣ</text><text x="628" y="365">ΤΕΥΣΗΤΕ</text>
+                </g>
+              </svg>
+            </div>
+            <p class="text-xs text-emeraldMid font-semibold text-center mt-1.5">
+              Click on the manuscript to inspect the 4 columns of Greek script (Codex Sinaiticus)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 (12/32): Miraculous preservation of the Quran (200,000 Hafiz/year) -->
+    <section class="slide" data-slide="11" data-title="12. Preservation of the Quran (200,000 Hafiz/yr)" data-category="Preservation of the Quran" data-bg="scene-quran">
+      <div class="max-w-6xl w-full">
+        <div class="text-center mb-3 stagger-1">
+          <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Unbroken Chain Back to Muhammad ﷺ</span>
+          <h2 class="font-serif slide-title font-bold text-goldChampagne mt-1">Miraculous preservation of the Quran</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="stagger-2 lg:col-span-5 mushaf-parchment p-5 sm:p-7 text-center">
+            <p class="text-xs uppercase tracking-widest text-emeraldMid font-bold">Taking conservative lower estimates</p>
+            <div id="hafizCounter" class="font-display text-5xl sm:text-6xl font-bold text-emeraldDeep my-1.5">
+              200,000
+            </div>
+            <p class="font-display text-lg sm:text-xl font-bold text-emeraldMid mb-2.5">
+              New Hafiz Every Year
+            </p>
+            <p class="text-sm sm:text-base text-emeraldDeep/95 leading-relaxed">
+              Memorized by heart down to the very letter through an unbroken chain. The Quran is completely intact: its account of ‘Îsâ is therefore the <strong class="font-extrabold">pure truth</strong>.
+            </p>
+          </div>
+
+          <div class="stagger-3 lg:col-span-7 mushaf-cartouche p-4 sm:p-5">
+            <h3 class="font-display text-base sm:text-lg font-bold text-goldChampagne mb-2.5">Estimated annual volume by country</h3>
+            <div id="hafizChartContainer" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 (13/32): The birth and purity of Maryam -->
+    <section class="slide" data-slide="12" data-title="13. The birth and purity of Maryam" data-category="Story of Maryam" data-bg="scene-aqsa">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Jerusalem Mosque (Al-’Aqṣâ)</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-6">
+          The birth and purity of Maryam
+        </h2>
+
+        <div class="stagger-3 mushaf-cartouche p-7 sm:p-10 max-w-4xl mx-auto space-y-5">
+          <p class="slide-lead text-parchment">
+            Her mother <span class="reel-highlight">Hannah</span> was barren; seeing a bird feeding its chick, she supplicated to Allâh ta‘âlâ and vowed her child to the service of the Mosque of Jerusalem (<span class="reel-highlight">Al-’Aqṣâ</span>).
+          </p>
+          <div class="w-24 h-0.5 bg-goldAntique/60 mx-auto"></div>
+          <p class="slide-body text-goldChampagne font-semibold">
+            She gave birth to a girl named Maryam, entrusted to Prophet <strong>Zakariyyâ</strong> (her sister’s husband), who taught her the religion of Islam. She became the best woman of all humankind.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13 (14/32): The wonders of Maryam in the Mihrâb [Sûrat Âl ‘Imrân / 37] -->
+    <section class="slide" data-slide="13" data-title="14. Wonders in the Mihrâb" data-category="Story of Maryam" data-bg="scene-mihrab">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">[Sûrat Âl ‘Imrân / 37]</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-1 mb-5">
+          The wonders of Maryam in the Mihrâb
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-6 sm:p-9">
+          <p class="quran-arabic-main text-emeraldDeep font-bold" dir="rtl" lang="ar">
+            كُلَّمَا دَخَلَ عَلَيْهَا زَكَرِيَّا الْمِحْرَابَ وَجَدَ عِندَهَا رِزْقًا ۖ قَالَ يَا مَرْيَمُ أَنَّىٰ لَكِ هَٰذَا ۖ قَالَتْ هُوَ مِنْ عِندِ اللَّهِ ۖ إِنَّ اللَّهَ يَرْزُقُ مَن يَشَاءُ بِغَيْرِ حِسَابٍ
+          </p>
+          <div class="w-24 h-0.5 bg-goldAntique mx-auto my-3"></div>
+          <p class="quran-translation-main">
+            “Whenever Zakariyyâ entered upon her in the mihrab (place of worship), he found provision with her. He said: O Maryam, from where comes this to you? She said: It is from my Lord. Indeed, God provides for whom He wills without account.”
+            <span class="block text-base sm:text-lg font-sans font-bold text-emeraldMid mt-2">[Sûrat Âl ‘Imrân / 37]</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14 (15/32): The conversation between Maryam and Jibrîl ('alayhi s-salâm) [Sûrat Maryam / 18-21] -->
+    <section class="slide slide-top-scroll" data-slide="14" data-title="15. Conversation between Maryam & Jibrîl" data-category="Sûrat Maryam" data-bg="scene-mihrab">
+      <div class="max-w-5xl w-full">
+        <div class="text-center mb-3 stagger-1">
+          <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">[Sûrat Maryam / 18 - 21] • Conversation narrated in the Quran</span>
+          <h2 class="font-serif slide-title font-bold text-goldChampagne mt-1">
+            The conversation between Maryam and Jibrîl (‘alayhi s-salâm)
+          </h2>
+        </div>
+
+        <div id="maryamChatThread" onclick="advanceChatStep()" class="space-y-3 max-w-4xl mx-auto cursor-pointer select-none">
+
+          <!-- Bubble 1: Maryam (left) -->
+          <div class="chat-step chat-anim-left revealed justify-start" data-chat-step="0">
+            <div class="chat-bubble-left w-full md:w-[88%] p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emeraldDeep text-goldChampagne text-xs sm:text-sm font-bold tracking-wide">
+                  <span>✦</span> Maryam
+                </span>
+                <span class="text-xs font-bold text-emeraldMid">[Sûrat Maryam / 18]</span>
+              </div>
+              <p class="quran-arabic-dual text-emeraldDeep font-bold text-right" dir="rtl" lang="ar">
+                قَالَتْ إِنِّي أَعُوذُ بِالرَّحْمَنِ مِنكَ إِن كُنتَ تَقِيًّا
+              </p>
+              <p class="quran-translation-dual">
+                “She said: Indeed, I seek refuge in the Most Merciful (Ar-Rahmân) from you, so leave me if you are God-fearing.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Bubble 2: Jibrîl 'alayhi s-salâm (right) -->
+          <div class="chat-step chat-anim-right justify-end" data-chat-step="1">
+            <div class="chat-bubble-right w-full md:w-[88%] p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-goldAntique text-nightBlack text-xs sm:text-sm font-bold tracking-wide">
+                  <span>✦</span> Jibrîl ‘alayhi s-salâm
+                </span>
+                <span class="text-xs font-bold text-emeraldMid">[Sûrat Maryam / 19]</span>
+              </div>
+              <p class="quran-arabic-dual text-emeraldDeep font-bold text-right" dir="rtl" lang="ar">
+                قَالَ إِنَّمَا أَنَا رَسُولُ رَبِّكِ لَأَهَبَ لَكِ غُلَامًا زَكِيًّا
+              </p>
+              <p class="quran-translation-dual">
+                “He said: I am only the messenger of your Lord to give you news of a pure boy.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Bubble 3: Maryam (left) -->
+          <div class="chat-step chat-anim-left justify-start" data-chat-step="2">
+            <div class="chat-bubble-left w-full md:w-[88%] p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emeraldDeep text-goldChampagne text-xs sm:text-sm font-bold tracking-wide">
+                  <span>✦</span> Maryam
+                </span>
+                <span class="text-xs font-bold text-emeraldMid">[Sûrat Maryam / 20]</span>
+              </div>
+              <p class="quran-arabic-dual text-emeraldDeep font-bold text-right" dir="rtl" lang="ar">
+                قَالَتْ أَنَّى يَكُونُ لِي غُلامٌ وَلَمْ يَمْسَسْنِي بَشَرٌ وَلَمْ أَكُ بَغِيًّا
+              </p>
+              <p class="quran-translation-dual">
+                “She said: How can I have a boy while no man has touched me and I have not been unchaste?”
+              </p>
+            </div>
+          </div>
+
+          <!-- Bubble 4: Jibrîl 'alayhi s-salâm (right) -->
+          <div class="chat-step chat-anim-right justify-end" data-chat-step="3">
+            <div class="chat-bubble-right w-full md:w-[88%] p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-goldAntique text-nightBlack text-xs sm:text-sm font-bold tracking-wide">
+                  <span>✦</span> Jibrîl ‘alayhi s-salâm
+                </span>
+                <span class="text-xs font-bold text-emeraldMid">[Sûrat Maryam / 21]</span>
+              </div>
+              <p class="quran-arabic-dual text-emeraldDeep font-bold text-right" dir="rtl" lang="ar">
+                قَالَ كَذَلِكِ قَالَ رَبُّكِ هُوَ عَلَى هَيِّنٌ وَلِنَجْعَلَهُ آيَةً لِلنَّاسِ وَرَحْمَةً مِّنَا وَكَانَ أَمْرًا مَقْضِيًّا
+              </p>
+              <p class="quran-translation-dual">
+                “He said: Thus it will be; your Lord says: It is easy for Me, and We will make him a sign to the people and a mercy from Us. And it is a matter already decreed.”
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15 (16/32): The miraculous birth of ‘Îsâ in Bethlehem -->
+    <section class="slide" data-slide="15" data-title="16. The miraculous birth in Bethlehem" data-category="Sûrat Maryam" data-bg="scene-palm">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Bethlehem • The Withered Date Palm and the Stream</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-5">
+          The miraculous birth of ‘Îsâ in Bethlehem
+        </h2>
+
+        <div class="stagger-3 mushaf-cartouche p-6 sm:p-9 max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-6">
+          <div class="w-44 h-44 shrink-0 rounded-2xl bg-emeraldDeep/90 border border-goldAntique/55 flex items-center justify-center p-2">
+            <svg viewBox="0 0 200 180" class="w-full h-full">
+              <path d="M15 156 Q65 144 105 156 T185 152" fill="none" stroke="#6ee7b7" stroke-width="5" stroke-linecap="round"/>
+              <path d="M15 156 Q65 144 105 156 T185 152" fill="none" stroke="#fff4c4" stroke-width="2" class="anim-stream"/>
+              <path d="M92 152 Q96 105 100 62 L108 62 Q105 105 103 152 Z" fill="#784b26" stroke="#d4af37" stroke-width="1"/>
+              <g class="anim-palm-sway">
+                <path d="M102 62 Q65 35 30 62 Q68 50 102 62 Z" fill="#10b981"/>
+                <path d="M102 62 Q60 55 35 88 Q70 68 102 62 Z" fill="#059669"/>
+                <path d="M102 62 Q140 35 175 62 Q138 50 102 62 Z" fill="#10b981"/>
+                <path d="M102 62 Q145 55 170 88 Q135 68 102 62 Z" fill="#059669"/>
+                <path d="M102 62 Q102 25 102 15 Q112 38 102 62 Z" fill="#34d399"/>
+              </g>
+              <ellipse cx="82" cy="76" rx="4.5" ry="7" fill="#e5c158" class="anim-date-1"/>
+              <ellipse cx="122" cy="76" rx="4.5" ry="7" fill="#d4af37" class="anim-date-2"/>
+            </svg>
+          </div>
+
+          <div class="text-center md:text-left space-y-3">
+            <p class="slide-body text-parchment">
+              Jibrîl ‘alayhi s-salâm breathed the soul of ‘Îsâ into her. Secluded in <span class="reel-highlight">Bethlehem</span> beneath a <span class="reel-highlight">withered palm tree</span>, Allâh caused a <span class="reel-highlight">stream of water</span> to flow beneath her and <span class="reel-highlight">fresh ripe dates</span> to fall when she shook the trunk.
+            </p>
+            <p class="text-base sm:text-lg text-goldChampagne font-bold">
+              She was commanded to observe a vow of silence. Nothing resembling the Christian nativity manger.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16 (17/32): Returning to her people (40 days later) -->
+    <section class="slide" data-slide="16" data-title="17. Returning to her people (40 days)" data-category="Miracle in the Cradle" data-bg="scene-aqsa">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">40 days later • [Sûrat Maryam / 27 & 29]</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-1 mb-4">
+          Returning to her people (40 days later)
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-5 sm:p-7 space-y-4">
+          <div>
+            <p class="quran-arabic-dual text-emeraldDeep font-bold" dir="rtl" lang="ar">
+              فَأَتَتْ بِهِ قَوْمَهَا تَحْمِلُهُ قَالُوا يَا مَرْيَمُ لَقَدْ جِئْتِ شَيْئًا فَرِيًّا
+            </p>
+            <p class="quran-translation-dual">
+              “Then she brought him to her people, carrying him in her arms. They said: O Maryam, you have certainly done a thing unprecedented.” <span class="text-xs sm:text-sm font-sans font-bold text-emeraldMid">[Sûrat Maryam / 27]</span>
+            </p>
+          </div>
+          <div class="border-t border-goldAntique/40 pt-3">
+            <p class="quran-arabic-dual text-emeraldDeep font-bold" dir="rtl" lang="ar">
+              فَأَشَارَتْ إِلَيْهِ قَالُوا كَيْفَ نُكَلِّمُ مَن كَانَ فِي الْمَهْدِ صَبِيًّا
+            </p>
+            <p class="quran-translation-dual">
+              “So she pointed to him. They said: How can we speak to one who is in the cradle a child?” <span class="text-xs sm:text-sm font-sans font-bold text-emeraldMid">[Sûrat Maryam / 29]</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17 (18/32): The speech of ‘Îsâ in the cradle (at 40 days old) -->
+    <section class="slide" data-slide="17" data-title="18. The speech of 'Îsâ in the cradle (40 days)" data-category="Miracle in the Cradle" data-bg="scene-quran">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">At 40 days old to vindicate his mother • [Sûrat Maryam / 30-31]</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-1 mb-5">
+          The speech of ‘Îsâ in the cradle (at 40 days old)
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-6 sm:p-9">
+          <p class="quran-arabic-main text-emeraldDeep font-bold" dir="rtl" lang="ar">
+            قَالَ إِنِّي عَبْدُ اللَّهِ آتَانِيَ الْكِتَابَ وَجَعَلَنِي نَبِيًّا ﴿٣٠﴾ وَجَعَلَنِي مُبَارَكًا أَيْنَ مَا كُنتُ وَأَوْصَانِي بِالصَّلَاةِ وَالزَّكَاةِ مَا دُمْتُ حَيًّا
+          </p>
+          <div class="w-24 h-0.5 bg-goldAntique mx-auto my-3"></div>
+          <p class="quran-translation-main">
+            “He said: Indeed, I am the servant of Allah. He has given me the Scripture and made me a prophet. And He has made me blessed wherever I am and has enjoined upon me prayer and zakâh as long as I remain alive.”
+            <span class="block text-base sm:text-lg font-sans font-bold text-emeraldMid mt-2">[Sûrat Maryam / 30-31]</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18 (19/32): Without a father, just as Âdam was created without father or mother -->
+    <section class="slide" data-slide="18" data-title="19. Without a father vs Âdam without parents" data-category="Tawhîd" data-bg="scene-cosmos">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Almighty Power of Allâh</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-6">
+          Without a father, just as Âdam was created without father or mother
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-7 sm:p-11 max-w-4xl mx-auto">
+          <p class="slide-lead font-bold text-emeraldDeep">
+            ‘Îsâ said <span class="reel-highlight-dark">“I am the servant of Allah”</span>; he did not say I am the son of God, nor did he say I am God.
+          </p>
+          <div class="w-24 h-0.5 bg-goldAntique mx-auto my-6"></div>
+          <p class="slide-body text-emeraldMid font-semibold">
+            While Allâh created him <span class="reel-highlight-dark">without a father</span>, He created <span class="reel-highlight-dark">Âdam without father or mother</span>: creating a human without father or mother is even more extraordinary, yet people did not make Âdam a god or a son of God.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 19 (20/32): The prophetic mission of ‘Îsâ at age 30 -->
+    <section class="slide" data-slide="19" data-title="20. The prophetic mission of 'Îsâ at age 30" data-category="Prophetic Mission" data-bg="scene-mihrab">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Revelation at 30 • Ascetic life (33 years on earth)</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-1 mb-4">
+          The prophetic mission of ‘Îsâ at age 30
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-5 sm:p-7 mb-4">
+          <p class="quran-arabic-dual text-emeraldDeep font-bold" dir="rtl" lang="ar">
+            الأنبياء إخوة لعلات دينهم واحد و أمهاتهم شتى
+          </p>
+          <p class="quran-translation-main mt-1">
+            “The Prophets are paternal brothers; their religion is one and their laws are different.”
+          </p>
+        </div>
+
+        <div class="stagger-4 mushaf-cartouche p-5 sm:p-6">
+          <p class="text-base sm:text-xl text-parchment">
+            At age <span class="reel-highlight">30</span>, ‘Îsâ received revelation. He lived <span class="reel-highlight">33 years</span> on earth, wearing coarse unwoven wool, eating what grew on trees, and sleeping wherever night overtook him, whether in a mosque or in the open countryside.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 20 (21/32): The pure belief of Muslims & celebrations -->
+    <section class="slide" data-slide="20" data-title="21. The belief of Muslims & celebrations" data-category="Pure Belief" data-bg="scene-aqsa">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Consequence on Belief</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-6">
+          The pure belief of Muslims from Âdam to Muhammad ﷺ
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-7 sm:p-11 max-w-4xl mx-auto">
+          <p class="slide-lead font-bold text-emeraldDeep">
+            To be a Muslim is to believe in God and in His messengers, and that <span class="reel-highlight-dark">God neither begets nor is begotten</span>.
+          </p>
+          <div class="w-24 h-0.5 bg-goldAntique mx-auto my-6"></div>
+          <p class="slide-lead font-bold text-emeraldMid">
+            Accordingly, <span class="reel-highlight-dark">it is not permissible to celebrate what some consider to be the birth of the son of God</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 21 (22/32): Miracle 1 — Garments dyed in a single cauldron -->
+    <section class="slide" data-slide="21" data-title="22. Miracle 1: The dyed garments" data-category="Miracles of 'Îsâ" data-bg="scene-mihrab">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Miracles of ‘Îsâ (‘alayhi s-salâm) • 1 / 7</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-5">
+          Miracle 1 — Garments dyed in a single cauldron
+        </h2>
+
+        <div class="stagger-3 mushaf-cartouche p-6 sm:p-9 max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-6">
+          <div class="w-44 h-44 shrink-0 rounded-2xl bg-emeraldDeep/90 border border-goldAntique/55 flex items-center justify-center p-2">
+            <svg viewBox="0 0 180 180" class="w-full h-full">
+              <rect x="44" y="34" width="24" height="44" rx="5" fill="#ef4444" stroke="#fff" stroke-width="1" class="anim-cloth-1"/>
+              <rect x="78" y="28" width="24" height="48" rx="5" fill="#eab308" stroke="#fff" stroke-width="1" class="anim-cloth-2"/>
+              <rect x="112" y="34" width="24" height="44" rx="5" fill="#10b981" stroke="#fff" stroke-width="1" class="anim-cloth-3"/>
+              <path d="M40 94 Q32 145 90 152 Q148 145 140 94 Z" fill="#1f2937" stroke="#d4af37" stroke-width="2.5"/>
+              <ellipse cx="90" cy="94" rx="50" ry="10" fill="#0f4c3a" stroke="#e5c158" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <p class="slide-body text-parchment text-center md:text-left">
+            Apprenticed to a dyer, ‘Îsâ plunged all the garments into <span class="reel-highlight">a single large cauldron</span> filled with mixed dyes, saying: <em>“Be, by the will of Allah, as I wish you to be.”</em> He drew out each garment dyed the exact color of the thread tied by the craftsman, who then believed in him.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 22 (23/32): Miracle 2 — The miraculous catch of fish & the Disciples (Hawâriyyûn) -->
+    <section class="slide" data-slide="22" data-title="23. Miracle 2: Catch of fish & Hawâriyyûn" data-category="Miracles of 'Îsâ" data-bg="scene-palm">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Miracles of ‘Îsâ (‘alayhi s-salâm) • 2 / 7</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-5">
+          Miracle 2 — The miraculous catch & the Disciples (Hawâriyyûn)
+        </h2>
+
+        <div class="stagger-3 mushaf-cartouche p-6 sm:p-9 max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-6">
+          <div class="w-44 h-44 shrink-0 rounded-2xl bg-emeraldDeep/90 border border-goldAntique/55 flex items-center justify-center p-2">
+            <svg viewBox="0 0 180 180" class="w-full h-full">
+              <path d="M35 45 Q90 155 145 45" fill="rgba(16,185,129,0.2)" stroke="#d4af37" stroke-width="2" stroke-dasharray="6 4"/>
+              <path d="M52 55 Q90 135 128 55" fill="none" stroke="#e5c158" stroke-width="1.2" stroke-dasharray="5 5"/>
+              <g class="anim-fish-1">
+                <ellipse cx="82" cy="82" rx="16" ry="7" fill="#e5e7eb"/>
+                <polygon points="66,82 56,75 56,89" fill="#d4af37"/>
+              </g>
+              <g class="anim-fish-2">
+                <ellipse cx="102" cy="102" rx="15" ry="6.5" fill="#f3f4f6"/>
+                <polygon points="87,102 77,95 77,109" fill="#e5c158"/>
+              </g>
+              <g class="anim-fish-1" style="animation-delay:0.9s">
+                <ellipse cx="88" cy="120" rx="14" ry="6" fill="#d1d5db"/>
+                <polygon points="74,120 65,114 65,126" fill="#d4af37"/>
+              </g>
+            </svg>
+          </div>
+
+          <p class="slide-body text-parchment text-center md:text-left">
+            With the fisherman <span class="reel-highlight">Sham‘ûn</span> whose net had stayed empty all night, ‘Îsâ supplicated to God and the net filled enough to load <span class="reel-highlight">two boats</span>. They became the <em>Hawâriyyûn</em> (from the Arabic word <em>tahwîr</em>, whitening, for their white garments and the purity of their faith).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 23 (24/32): Miracle 3 — The bat fashioned from clay -->
+    <section class="slide" data-slide="23" data-title="24. Miracle 3: The clay bat" data-category="Miracles of 'Îsâ" data-bg="scene-cosmos">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Miracles of ‘Îsâ (‘alayhi s-salâm) • 3 / 7</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-5">
+          Miracle 3 — The bat fashioned from clay
+        </h2>
+
+        <div class="stagger-3 mushaf-cartouche p-6 sm:p-9 max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-6">
+          <div class="w-44 h-44 shrink-0 rounded-2xl bg-emeraldDeep/90 border border-goldAntique/55 flex items-center justify-center p-2">
+            <svg viewBox="0 0 200 160" class="w-full h-full">
+              <g class="anim-bat-body">
+                <path d="M95 75 Q65 42 25 65 Q48 75 55 88 Q72 80 82 90 Q90 82 95 85 Z" fill="#b58d1d" stroke="#fff4c4" stroke-width="1.2" class="anim-wing-l"/>
+                <path d="M105 75 Q135 42 175 65 Q152 75 145 88 Q128 80 118 90 Q110 82 105 85 Z" fill="#b58d1d" stroke="#fff4c4" stroke-width="1.2" class="anim-wing-r"/>
+                <ellipse cx="100" cy="78" rx="9" ry="15" fill="#e5c158"/>
+                <polygon points="94,65 96,55 99,64" fill="#e5c158"/>
+                <polygon points="106,65 104,55 101,64" fill="#e5c158"/>
+              </g>
+            </svg>
+          </div>
+
+          <p class="slide-body text-parchment text-center md:text-left">
+            Challenged by the disbelievers among the Children of Isrâ’îl, ‘Îsâ shaped a bat out of <span class="reel-highlight">clay</span>, breathed into it, and it <span class="reel-highlight">flew</span> by the will of Allâh (a remarkable creature that nurses its young, flies without feathers, and sees only for an hour before sunrise and after sunset), then fell dead out of their sight.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 24 (25/32): Miracle 4 — Healing the one born blind and the leper -->
+    <section class="slide" data-slide="24" data-title="25. Miracle 4: Healing the blind & vitiligo" data-category="Miracles of 'Îsâ" data-bg="scene-mihrab">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Miracles of ‘Îsâ (‘alayhi s-salâm) • 4 / 7</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-6">
+          Miracle 4 — Healing the one born blind and vitiligo
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-7 sm:p-11 max-w-4xl mx-auto">
+          <p class="slide-lead font-bold text-emeraldDeep">
+            In an era when medicine was flourishing, ‘Îsâ healed by the will of Allâh those <span class="reel-highlight-dark">born blind</span> and those afflicted with <span class="reel-highlight-dark">vitiligo</span>.
+          </p>
+          <div class="w-24 h-0.5 bg-goldAntique mx-auto my-5"></div>
+          <p class="slide-body text-emeraldMid font-semibold">
+            A skin condition causing white patches on the body — two afflictions extraordinarily difficult to cure at that time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 25 (26/32): Miracle 5 — Bringing the dead back to life (including ‘Azar) -->
+    <section class="slide" data-slide="25" data-title="26. Miracle 5: Raising the dead" data-category="Miracles of 'Îsâ" data-bg="scene-aqsa">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Miracles of ‘Îsâ (‘alayhi s-salâm) • 5 / 7</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-6">
+          Miracle 5 — Raising the dead (including ‘Azar)
+        </h2>
+
+        <div class="stagger-3 mushaf-cartouche p-7 sm:p-10 max-w-4xl mx-auto space-y-5">
+          <p class="slide-lead text-parchment">
+            By the almighty power of Allâh, ‘Îsâ brought the dead back to life and revived <span class="reel-highlight">four people</span> by the will of Allah:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-xl bg-emeraldMid/85 border border-goldAntique/55 text-base sm:text-lg font-bold text-goldChampagne">
+              His friend ‘Azar who had died three days earlier
+            </div>
+            <div class="p-4 rounded-xl bg-emeraldMid/85 border border-goldAntique/55 text-base sm:text-lg font-bold text-goldChampagne">
+              An elderly woman’s son on his funeral bier
+            </div>
+            <div class="p-4 rounded-xl bg-emeraldMid/85 border border-goldAntique/55 text-base sm:text-lg font-bold text-goldChampagne">
+              A king during his funeral procession
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 26 (27/32): Miracle 6 — Raising Sâm, son of Prophet Nûh -->
+    <section class="slide" data-slide="26" data-title="27. Miracle 6: Raising Sâm, son of Nûh" data-category="Miracles of 'Îsâ" data-bg="scene-cosmos">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Miracles of ‘Îsâ (‘alayhi s-salâm) • 6 / 7</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-6">
+          Miracle 6 — Raising Sâm, son of Prophet Nûh
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-7 sm:p-11 max-w-4xl mx-auto">
+          <p class="slide-lead font-bold text-emeraldDeep">
+            Out of envy, the Children of Isrâ’îl demanded that he revive <span class="reel-highlight-dark">Sâm, son of Nûh</span>, who had died more than <span class="reel-highlight-dark">4,000 years</span> earlier.
+          </p>
+          <div class="w-24 h-0.5 bg-goldAntique mx-auto my-5"></div>
+          <p class="slide-body text-emeraldMid font-semibold">
+            ‘Îsâ supplicated to Allâh beside his grave; Sâm emerged, testified: <span class="reel-highlight-dark">“Believe in him, for he is a Prophet”</span>, and then returned to his former state.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 27 (28/32): Miracle 7 — Knowledge of hidden provisions -->
+    <section class="slide" data-slide="27" data-title="28. Miracle 7: Hidden provisions" data-category="Miracles of 'Îsâ" data-bg="scene-palm">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Miracles of ‘Îsâ (‘alayhi s-salâm) • 7 / 7</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-6">
+          Miracle 7 — Knowledge of hidden provisions
+        </h2>
+
+        <div class="stagger-3 mushaf-cartouche p-7 sm:p-11 max-w-4xl mx-auto space-y-5">
+          <p class="slide-lead text-parchment">
+            From his childhood in school, ‘Îsâ informed his classmates and his people of what they had <span class="reel-highlight">eaten at home</span> and what they had <span class="reel-highlight">stored away as provisions</span> for the next day.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 28 (29/32): The devotion of the young companion & the truth about the crucifixion [Sûrat An-Nisâ’ / 157] -->
+    <section class="slide" data-slide="28" data-title="29. Devotion & An-Nisâ' / 157" data-category="Protection & Return" data-bg="scene-quran">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">[Sûrat An-Nisâ’ / 157]</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-1 mb-4">
+          The devotion of the young companion & the truth about the crucifixion
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-5 sm:p-7 mb-4">
+          <p class="quran-arabic-main text-emeraldDeep font-bold" dir="rtl" lang="ar">
+            وَمَا قَتَلُوهُ وَمَا صَلَبُوهُ وَلَٰكِن شُبِّهَ لَهُمْ
+          </p>
+          <p class="quran-translation-main mt-1">
+            “And they did not kill him, nor did they crucify him; but another was made to resemble him to them.”
+            <span class="block text-base font-sans font-bold text-emeraldMid mt-1">[Sûrat An-Nisâ' / 157]</span>
+          </p>
+        </div>
+
+        <div class="stagger-4 mushaf-cartouche p-5 sm:p-6 max-w-4xl mx-auto">
+          <p class="text-base sm:text-lg text-parchment leading-relaxed">
+            Gathered with 12 companions, ‘Îsâ asked who would accept to be given his likeness, be killed in his place, and be his companion in Paradise. The youngest stood up three times. ‘Îsâ was raised up through a skylight; the young man was given his likeness and crucified in his place.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 29 (30/32): The return of ‘Îsâ before the Day of Judgment -->
+    <section class="slide" data-slide="29" data-title="30. The return of 'Îsâ (40 years on earth)" data-category="Protection & Return" data-bg="scene-aqsa">
+      <div class="max-w-5xl w-full text-center">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Major Sign Before the Day of Judgment</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-6">
+          The return of ‘Îsâ before the Day of Judgment
+        </h2>
+
+        <div class="stagger-3 mushaf-cartouche p-7 sm:p-11 max-w-4xl mx-auto space-y-5">
+          <div class="font-display text-4xl sm:text-5xl font-bold text-goldChampagne">
+            40 Years on Earth
+          </div>
+          <p class="slide-lead text-parchment">
+            Before the Day of Judgment, ‘Îsâ will descend to earth, live for <span class="reel-highlight">40 years</span>, and rule according to the Law (<span class="reel-highlight">Sharî‘ah</span>) of the Qur’ân, the law of Prophet Muhammad ﷺ. Islam will then spread across the entire earth.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 30 (31/32): Interactive question about meeting in the 2nd heaven during the Ascension (Al-Mi‘râj) -->
+    <section class="slide" data-slide="30" data-title="31. Question: Meeting in the 2nd Heaven" data-category="Interactive Question" data-bg="scene-cosmos">
+      <div id="mirajQuestionContainer" onclick="advanceMirajStep()" class="max-w-5xl w-full text-center cursor-pointer select-none">
+        <span class="stagger-1 text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Question • Al-Isrâ’ wa l-Mi‘râj</span>
+        <h2 class="stagger-2 font-serif slide-title font-bold text-goldChampagne mt-2 mb-6">
+          Question: A Celestial Encounter
+        </h2>
+
+        <div class="stagger-3 mushaf-parchment p-7 sm:p-11 max-w-4xl mx-auto">
+          <p class="font-display text-2xl sm:text-4xl font-bold text-emeraldDeep leading-snug">
+            Do you know where and when he met Prophet Muhammad?
+          </p>
+
+          <div id="mirajAnswerReveal" class="miraj-answer-box mt-6 pt-6 border-t-2 border-goldAntique/65">
+            <p class="slide-lead text-emeraldMid font-bold leading-relaxed">
+              It was in the <span class="reel-highlight-dark">2nd heaven</span> where he resides that, on the night of the <span class="reel-highlight-dark">Night Journey and Ascension</span> of Prophet Muhammad, he met him — a magnificent miracle that we will recount another time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 31 (32/32): Final interactive quiz (5 questions) -->
+    <section class="slide" data-slide="31" data-title="32. Final Interactive Quiz (5 questions)" data-category="Assessment" data-bg="scene-quran">
+      <div class="max-w-4xl w-full">
+        <div class="text-center mb-4 stagger-1">
+          <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-goldChampagne font-bold">Knowledge Check</span>
+          <h2 class="font-serif slide-title font-bold text-goldChampagne mt-1">Final Interactive Quiz (5 Questions)</h2>
+        </div>
+
+        <div id="quizContainer" class="stagger-2 mushaf-cartouche p-6 sm:p-8"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed bottom navigation bar ("← Previous" and "Next →") -->
+  <div id="bottomNavBar" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-8 flex items-center gap-3 px-3.5 py-2 rounded-full bg-nightBlack/95 border border-goldAntique/65 backdrop-blur-md shadow-2xl" style="z-index: 9999; pointer-events: auto;">
+    <button type="button" id="prevSlideBtn" onclick="changeSlide(-1)" aria-label="Previous slide" class="px-4 sm:px-5 py-2.5 rounded-full bg-emeraldDeep hover:bg-emeraldMid text-goldChampagne border border-goldAntique/60 font-bold text-sm sm:text-base disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer" style="pointer-events: auto;">
+      ← Previous
+    </button>
+
+    <button type="button" id="nextSlideBtn" onclick="changeSlide(1)" aria-label="Next slide" class="px-4 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-goldDim to-goldAntique hover:brightness-110 text-nightBlack font-bold text-sm sm:text-base disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer" style="pointer-events: auto;">
+      Next →
+    </button>
+  </div>
+
+  <script>
+    /* ============================================================================
+       DATA FOR THE 21 PROPHETS, HAFIZ STATISTICS & FINAL QUIZ
+    ============================================================================ */
+    const prophetsData = [
+      { en: "Adam", islam: "Âdam", ar: "آدَم" },
+      { en: "Enoch", islam: "Idrîs", ar: "إِدْرِيس" },
+      { en: "Noah", islam: "Nûh", ar: "نُوح" },
+      { en: "Abraham", islam: "Ibrâhîm", ar: "إِبْرَاهِيم" },
+      { en: "Lot", islam: "Lût", ar: "لُوط" },
+      { en: "Ishmael", islam: "Ismâ'îl", ar: "إِسْمَاعِيل" },
+      { en: "Isaac", islam: "Ishâq", ar: "إِسْحَاق" },
+      { en: "Jacob", islam: "Ya'qûb", ar: "يَعْقُوب" },
+      { en: "Joseph", islam: "Yûsuf", ar: "يُوسُف" },
+      { en: "Job", islam: "Ayyûb", ar: "أَيُّوب" },
+      { en: "Moses", islam: "Mûsâ", ar: "مُوسَى" },
+      { en: "Aaron", islam: "Hârûn", ar: "هَارُون" },
+      { en: "David", islam: "Dâwûd", ar: "دَاوُود" },
+      { en: "Solomon", islam: "Sulaymân", ar: "سُلَيْمَان" },
+      { en: "Elijah", islam: "Ilyâs", ar: "إِلْيَاس" },
+      { en: "Elisha", islam: "Al-Yasa'", ar: "الْيَسَع" },
+      { en: "Jonah", islam: "Yûnus", ar: "يُونُس" },
+      { en: "Zechariah", islam: "Zakariyyâ", ar: "زَكَرِيَّا" },
+      { en: "John the Baptist", islam: "Yahyâ", ar: "يَحْيَى" },
+      { en: "Jesus", islam: "'Îsâ", ar: "عِيسَى" },
+      { en: "—", islam: "Muhammad ﷺ", ar: "مُحَمَّد ﷺ" }
+    ];
+
+    const hafizCountries = [
+      { country: "Pakistan", estimate: "50,000 – 100,000+", pct: 100 },
+      { country: "India", estimate: "Several tens of thousands", pct: 75 },
+      { country: "Bangladesh", estimate: "Several tens of thousands", pct: 70 },
+      { country: "Indonesia", estimate: "A few tens of thousands", pct: 62 },
+      { country: "Egypt", estimate: "Several thousand to tens of thousands", pct: 55 },
+      { country: "Turkey", estimate: "10,000 – 15,000", pct: 46 },
+      { country: "Morocco", estimate: "Several thousand", pct: 38 },
+      { country: "Senegal & Nigeria", estimate: "Several thousand", pct: 35 },
+      { country: "Libya & Mauritania", estimate: "A few thousand", pct: 28 }
+    ];
+
+    const quizQuestions = [
+      {
+        q: "1. What is the estimate cited for the number of new Hafiz each year?",
+        options: [
+          "50,000 new Hafiz per year",
+          "200,000 new Hafiz every year (taking conservative lower estimates)",
+          "500,000 new Hafiz per year",
+          "10,000 new Hafiz per year"
+        ],
+        correct: 1,
+        explanation: "Taking conservative lower estimates per country, we obtain at least 200,000 new Hafiz every year who know the Quran down to the very letter."
+      },
+      {
+        q: "2. Which prophet took care of Maryam's upbringing and education?",
+        options: [
+          "Prophet Mûsâ ('alayhi s-salâm)",
+          "Prophet Ibrâhîm ('alayhi s-salâm)",
+          "Prophet Zakariyyâ ('alayhi s-salâm)",
+          "Prophet Dâwûd ('alayhi s-salâm)"
+        ],
+        correct: 2,
+        explanation: "Prophet Zakariyyâ ('alayhi s-salâm), husband of her sister, took charge of Maryam and taught her the religion of Islam."
+      },
+      {
+        q: "3. Where was Prophet ‘Îsâ (‘alayhi s-salâm) born?",
+        options: [
+          "In Makkah",
+          "In Bethlehem",
+          "In Madînah",
+          "In Damascus"
+        ],
+        correct: 1,
+        explanation: "Prophet ‘Îsâ (‘alayhi s-salâm) was miraculously born in Bethlehem, beneath a withered palm tree."
+      },
+      {
+        q: "4. At what age did Prophet ‘Îsâ (‘alayhi s-salâm) speak in the cradle?",
+        options: [
+          "At 7 days old",
+          "At 40 days old",
+          "At 6 months old",
+          "At 18 months old"
+        ],
+        correct: 1,
+        explanation: "At 40 days old, Allâh caused the infant to speak in his cradle to vindicate his mother."
+      },
+      {
+        q: "5. Between the moment he became a prophet (30 years old) and his ascension to heaven (33 years old), how much time elapsed?",
+        options: [
+          "30 years",
+          "40 years",
+          "3 years",
+          "10 years"
+        ],
+        correct: 2,
+        explanation: "Having become a prophet at 30 and being raised alive to heaven at 33, 3 years elapsed."
+      }
+    ];
+
+    /* ============================================================================
+       NAVIGATION SYSTEM & ANIMATION REPLAY (32 SLIDES)
+    ============================================================================ */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    const CHAT_SLIDE_INDEX = 14;
+    const chatSteps = Array.from(document.querySelectorAll('#maryamChatThread .chat-step'));
+    let revealedChatCount = 1;
+
+    const MIRAJ_SLIDE_INDEX = 30;
+    let mirajAnswerRevealed = false;
+
+    function renderMirajStep() {
+      const answerBox = document.getElementById('mirajAnswerReveal');
+      if (!answerBox) return;
+      if (mirajAnswerRevealed) {
+        answerBox.classList.remove('revealed');
+        void answerBox.offsetWidth;
+        answerBox.classList.add('revealed');
+      } else {
+        answerBox.classList.remove('revealed');
+      }
+    }
+
+    function advanceMirajStep() {
+      if (currentSlide !== MIRAJ_SLIDE_INDEX) return;
+      if (!mirajAnswerRevealed) {
+        mirajAnswerRevealed = true;
+        renderMirajStep();
+      } else {
+        goToSlide(MIRAJ_SLIDE_INDEX + 1);
+      }
+    }
+
+    function renderChatSteps(animateLast = false) {
+      chatSteps.forEach((step, idx) => {
+        if (idx < revealedChatCount) {
+          if (animateLast && idx === revealedChatCount - 1) {
+            step.classList.remove('revealed');
+            void step.offsetWidth;
+          }
+          step.classList.add('revealed');
+        } else {
+          step.classList.remove('revealed');
+        }
+      });
+
+      const chatSlide = slides[CHAT_SLIDE_INDEX];
+      if (chatSlide && revealedChatCount > 1) {
+        chatSlide.scrollTo({ top: chatSlide.scrollHeight, behavior: 'smooth' });
+      }
+    }
+
+    function advanceChatStep() {
+      if (currentSlide !== CHAT_SLIDE_INDEX) return;
+      if (revealedChatCount < chatSteps.length) {
+        revealedChatCount++;
+        renderChatSteps(true);
+      } else {
+        goToSlide(CHAT_SLIDE_INDEX + 1);
+      }
+    }
+
+    const chapterList = document.getElementById('chapterList');
+    slides.forEach((slide, idx) => {
+      const title = slide.dataset.title || `Slide ${idx + 1}`;
+      const category = slide.dataset.category || '';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chapter-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl flex items-center gap-3 transition hover:bg-emeraldMid/80 border border-transparent cursor-pointer';
+      btn.setAttribute('onclick', `goToSlide(${idx}); toggleDrawer(false);`);
+      btn.innerHTML = `
+        <span class="w-7 h-7 rounded-lg bg-emeraldDeep border border-goldAntique/50 flex items-center justify-center text-xs font-serif font-bold text-goldAntique shrink-0 pointer-events-none">${String(idx + 1).padStart(2, '0')}</span>
+        <div class="overflow-hidden pointer-events-none">
+          <p class="text-sm font-semibold text-parchment truncate">${title}</p>
+          <p class="text-[11px] text-goldAntique/85 truncate">${category}</p>
+        </div>
+      `;
+      chapterList.appendChild(btn);
+    });
+
+    function animateHafizCounter() {
+      const counterEl = document.getElementById('hafizCounter');
+      if (!counterEl) return;
+      const target = 200000;
+      const duration = 1100;
+      const start = performance.now();
+      function step(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = Math.floor(eased * target);
+        counterEl.textContent = val.toLocaleString('en-US');
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function updateNavigationUI() {
+      document.getElementById('currentSlideNum').textContent = String(currentSlide + 1);
+      document.getElementById('totalSlideNum').textContent = String(totalSlides);
+      document.getElementById('slideCategoryBadge').textContent = slides[currentSlide].dataset.category || '';
+
+      const pct = ((currentSlide + 1) / totalSlides) * 100;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      document.getElementById('prevSlideBtn').disabled = currentSlide === 0;
+      document.getElementById('nextSlideBtn').disabled = currentSlide === totalSlides - 1;
+
+      document.querySelectorAll('.chapter-nav-btn').forEach((btn, idx) => {
+        if (idx === currentSlide) {
+          btn.classList.add('bg-emeraldMid', 'border-goldAntique/65');
+        } else {
+          btn.classList.remove('bg-emeraldMid', 'border-goldAntique/65');
+        }
+      });
+
+      const bgId = slides[currentSlide].dataset.bg || 'scene-aqsa';
+      document.querySelectorAll('.scene-backdrop').forEach(scene => {
+        if (scene.id === bgId) scene.classList.add('active-bg');
+        else scene.classList.remove('active-bg');
+      });
+
+      const bars = slides[currentSlide].querySelectorAll('.hafiz-bar');
+      if (bars.length > 0) {
+        animateHafizCounter();
+        bars.forEach((bar, i) => {
+          bar.style.width = '0%';
+          setTimeout(() => {
+            bar.style.width = bar.dataset.width;
+          }, 100 + i * 60);
+        });
+      }
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      slides.forEach((s, idx) => {
+        if (idx === index) {
+          s.scrollTop = 0;
+          s.classList.add('active');
+        } else {
+          s.classList.remove('active');
+        }
+      });
+      currentSlide = index;
+      if (currentSlide === CHAT_SLIDE_INDEX) {
+        revealedChatCount = 1;
+        renderChatSteps(true);
+      }
+      if (currentSlide === MIRAJ_SLIDE_INDEX) {
+        mirajAnswerRevealed = false;
+        renderMirajStep();
+      }
+      updateNavigationUI();
+    }
+
+    function changeSlide(delta) {
+      if (currentSlide === CHAT_SLIDE_INDEX) {
+        if (delta > 0 && revealedChatCount < chatSteps.length) {
+          revealedChatCount++;
+          renderChatSteps(true);
+          return;
+        }
+        if (delta < 0 && revealedChatCount > 1) {
+          revealedChatCount--;
+          renderChatSteps(false);
+          return;
+        }
+      }
+      if (currentSlide === MIRAJ_SLIDE_INDEX) {
+        if (delta > 0 && !mirajAnswerRevealed) {
+          mirajAnswerRevealed = true;
+          renderMirajStep();
+          return;
+        }
+        if (delta < 0 && mirajAnswerRevealed) {
+          mirajAnswerRevealed = false;
+          renderMirajStep();
+          return;
+        }
+      }
+      goToSlide(currentSlide + delta);
+    }
+
+    function toggleDrawer(forceState) {
+      const drawer = document.getElementById('chapterDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const isCurrentlyOpen = !drawer.classList.contains('-translate-x-full');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : !isCurrentlyOpen;
+
+      if (shouldOpen) {
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function handleProgressClick(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const targetIdx = Math.min(totalSlides - 1, Math.floor(ratio * totalSlides));
+      goToSlide(targetIdx);
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function toggleCodexZoom() {
+      const imgEl = document.getElementById('codexImageElement');
+      const svgEl = document.getElementById('codexFallbackSvg');
+      if (imgEl && imgEl.style.display !== 'none') {
+        imgEl.classList.toggle('codex-zoom-active');
+      }
+      if (svgEl && !svgEl.classList.contains('hidden')) {
+        svgEl.classList.toggle('codex-zoom-active');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target && e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        changeSlide(1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        changeSlide(-1);
+      } else if (e.key === 'Escape') {
+        toggleDrawer(false);
+      }
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      if (!e.changedTouches || e.changedTouches.length === 0) return;
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || e.changedTouches.length === 0) return;
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) changeSlide(1);
+        else changeSlide(-1);
+      }
+    }, { passive: true });
+
+    /* ============================================================================
+       RENDERING THE 21 PROPHETS GRID, HAFIZ CHART & FINAL QUIZ
+    ============================================================================ */
+    const prophetsGrid = document.getElementById('prophetsGrid');
+    function renderProphets(filter = '') {
+      const term = filter.trim().toLowerCase();
+      prophetsGrid.innerHTML = '';
+      prophetsData
+        .filter(p => p.en.toLowerCase().includes(term) || p.islam.toLowerCase().includes(term) || p.ar.includes(term))
+        .forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'flex items-center justify-between gap-4 px-5 py-3 rounded-xl bg-nightBlack/85 border border-goldAntique/40 hover:border-goldChampagne transition';
+          card.innerHTML = `
+            <div>
+              <p class="text-base sm:text-lg font-bold text-goldChampagne">${p.islam}</p>
+              <p class="text-xs sm:text-sm text-parchment/75">Bible: ${p.en}</p>
+            </div>
+            <span class="arabic-inline-safe text-2xl sm:text-3xl text-goldAntique font-bold shrink-0" dir="rtl" lang="ar">${p.ar}</span>
+          `;
+          prophetsGrid.appendChild(card);
+        });
+    }
+    renderProphets();
+    document.getElementById('prophetSearchInput').addEventListener('input', (e) => renderProphets(e.target.value));
+
+    const hafizChartContainer = document.getElementById('hafizChartContainer');
+    hafizCountries.forEach(item => {
+      const row = document.createElement('div');
+      row.innerHTML = `
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-1">
+          <span class="font-bold text-goldChampagne">${item.country}</span>
+          <span class="text-parchment/90">${item.estimate}</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-nightBlack/85 border border-goldAntique/30 overflow-hidden">
+          <div class="hafiz-bar h-full rounded-full bg-gradient-to-r from-goldDim via-goldAntique to-goldChampagne transition-all duration-1000 ease-out" style="width: 0%" data-width="${item.pct}%"></div>
+        </div>
+      `;
+      hafizChartContainer.appendChild(row);
+    });
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let answeredCurrent = false;
+    const quizContainer = document.getElementById('quizContainer');
+
+    function renderQuiz() {
+      if (quizIndex >= quizQuestions.length) {
+        quizContainer.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="w-24 h-24 mx-auto rounded-full bg-goldAntique/20 border-2 border-goldAntique flex items-center justify-center font-display text-3xl sm:text-4xl font-bold text-goldChampagne">
+              ${quizScore}/${quizQuestions.length}
+            </div>
+            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-goldChampagne">Congratulations!</h3>
+            <p class="slide-body text-parchment/95 max-w-lg mx-auto">
+              You have completed the presentation “Islam, the Religion of All Prophets”.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-3">
+              <button type="button" onclick="restartQuiz()" class="px-6 py-3 rounded-full bg-emeraldMid hover:bg-emeraldLight border border-goldAntique/60 text-goldChampagne text-base font-semibold transition cursor-pointer">
+                Restart quiz
+              </button>
+              <button type="button" onclick="goToSlide(0)" class="px-6 py-3 rounded-full bg-gradient-to-r from-goldDim to-goldAntique text-nightBlack text-base font-bold transition cursor-pointer">
+                Back to first slide
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizQuestions[quizIndex];
+      answeredCurrent = false;
+
+      quizContainer.innerHTML = `
+        <div class="flex items-center justify-between text-xs sm:text-sm uppercase tracking-widest text-goldAntique mb-3 font-bold">
+          <span>Question ${quizIndex + 1} of ${quizQuestions.length}</span>
+          <span>Score: ${quizScore} / ${quizQuestions.length}</span>
+        </div>
+        <h3 class="font-display text-xl sm:text-2xl font-bold text-goldChampagne mb-5">${item.q}</h3>
+        <div class="space-y-2.5" id="quizOptions">
+          ${item.options.map((opt, i) => `
+            <button type="button" onclick="selectQuizOption(${i})" class="quiz-opt-btn w-full text-left px-5 py-3 rounded-xl bg-nightBlack/85 hover:bg-emeraldMid/80 border border-goldAntique/45 text-base sm:text-lg text-parchment transition flex items-center gap-3.5 cursor-pointer">
+              <span class="w-8 h-8 rounded-full border border-goldAntique/65 flex items-center justify-center text-sm font-bold text-goldAntique shrink-0">${String.fromCharCode(65 + i)}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="quizFeedback" class="hidden mt-4 p-4 rounded-xl bg-parchment text-emeraldDeep text-base leading-relaxed border border-goldAntique"></div>
+        <div class="mt-4 flex justify-end">
+          <button type="button" id="nextQuizBtn" onclick="nextQuizQuestion()" class="hidden px-7 py-3 rounded-full bg-gradient-to-r from-goldDim to-goldAntique text-nightBlack font-bold text-base transition cursor-pointer">
+            ${quizIndex === quizQuestions.length - 1 ? 'See final result' : 'Next question →'}
+          </button>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const item = quizQuestions[quizIndex];
+      const buttons = document.querySelectorAll('.quiz-opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.correct) {
+          btn.classList.remove('bg-nightBlack/85', 'border-goldAntique/45');
+          btn.classList.add('bg-emeraldLight', 'border-goldChampagne', 'text-white', 'font-bold');
+        } else if (idx === selectedIdx) {
+          btn.classList.remove('bg-nightBlack/85', 'border-goldAntique/45');
+          btn.classList.add('bg-red-950/85', 'border-red-400/60', 'text-red-200');
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const isRight = selectedIdx === item.correct;
+      if (isRight) quizScore++;
+
+      const fb = document.getElementById('quizFeedback');
+      fb.innerHTML = `<strong class="block mb-1">${isRight ? '✦ Correct answer!' : '❖ Expected answer:'}</strong> ${item.explanation}`;
+      fb.classList.remove('hidden');
+      document.getElementById('nextQuizBtn').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      quizIndex++;
+      renderQuiz();
+    }
+
+    function restartQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      renderQuiz();
+    }
+
+    renderQuiz();
+    updateNavigationUI();
+
+    /* ============================================================================
+       FLOATING GOLDEN PARTICLES CANVAS
+    ============================================================================ */
+    const canvas = document.getElementById('goldParticlesCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class GoldParticle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.1 + 0.6;
+        this.speedX = (Math.random() - 0.5) * 0.35;
+        this.speedY = -Math.random() * 0.45 - 0.12;
+        this.alpha = Math.random() * 0.55 + 0.15;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.y < -10) this.y = canvas.height + 10;
+        if (this.x < -10) this.x = canvas.width + 10;
+        if (this.x > canvas.width + 10) this.x = -10;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = '#e5c158';
+        ctx.shadowColor = '#d4af37';
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 50; i++) {
+      particles.push(new GoldParticle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.onload = function () {
+      animateParticles();
+    };
+  </script>
+</body>
+</html>
